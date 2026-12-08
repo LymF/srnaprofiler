@@ -403,6 +403,8 @@ as they are. Every run records the md5 of its reads and of the genome FASTA (`re
 
 ## Negative controls for the ML stage (2026-11-07)
 
+*The ML classifier and its scripts were removed on 2026-12-08 (git tag `ml-last`).*
+
 Loci over rRNA and protein-coding exons are treated as degradation, a yardstick for the "is real" score of the ML classifier (`docs/superpowers/specs/2026-11-07-ml-classifier-design.md` §7.2). They are never features. Built on `litrp3` with `benchmark/scripts/build_controls.py` (commit b42b8a0): `rRNA`/`rRNA_gene` features plus `exon` features whose Parent is an `mRNA`, minus every interval overlapping any truth region of the species (all manifest truth sources of the library, with contig aliases applied, written as BED by `benchmark.orchestrate.load_truth`). The BED files are not committed (size); they live at `benchmark/truth/<dir>/controls.bed` in the server checkout and in `~/srnaprofiler/data/benchmark/annotation/`.
 
 | species | annotation (downloaded 2026-11-07) | sha256 (annotation) | controls.bed: exon / rRNA | sha256 (controls.bed) |
@@ -420,6 +422,8 @@ Notes:
 - B. mori: the RefSeq annotation GCF_030269925.1 is on GCA_030269925.2, while the benchmark genome is GCA_030269925.1 (BSVE01* contigs). Contigs were paired in assembly-report order and kept only where the lengths are identical: 18 of 30 (`bmor_refseq_to_genome.tsv`, sha256 f811c372a5b66fce58e7667e7ccf6ca41f72f6fd8121846d8c345ff52687d555). Controls on the other 12 chromosomes are dropped, so the Bombyx control set is partial.
 
 ## Transposon intervals for the ML biology metric (2026-11-09)
+
+*The ML classifier and its scripts were removed on 2026-12-08 (git tag `ml-last`).*
 
 Independent evidence for unannotated piRNA calls in selection criterion v2 (`docs/superpowers/specs/2026-11-09-ml-v2-biology-gated-design.md` §2.4, §3): a call of class piRNA counts as *supported* only if it also overlaps a RepeatMasker transposon by >= 1 bp (and `repro_frac >= 0.5`). Built by `benchmark/scripts/build_te.py` from the UCSC dm6 RepeatMasker table, keeping repClass in {LTR, LINE, DNA, RC, Other, Unknown} (exact match; "LTR?"-style uncertain classes, Simple_repeat, Low_complexity, Satellite, rRNA and tRNA are dropped) with the `chr` prefix stripped. Output `benchmark/truth/dmel/rmsk_te.bed` is gitignored (generated on the server), configured under `te:` in `benchmark/ml/config.yaml`.
 

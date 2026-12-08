@@ -6,10 +6,7 @@ _COLS = [
     "major_rna", "dicer_call", "size_purity", "dicer_call_2", "frac_in_window", "frac_top", "strand_call",
     "pct_1u", "pct_10a", "pct_5a", "gc", "pingpong_z", "pingpong_pairs10", "pingpong_frac", "overlap_dup_frac",
     "phase_score", "phase_pvalue", "phase_number", "phase_ratio", "multimap_frac", "unique_frac", "density_pvalue", "read_span",
-    *[f"szp_{L}" for L in range(18, 36)],
-    *[f"szm_{L}" for L in range(18, 36)],
-    "start_entropy", "top_start_frac", "starts_per_kb",
-    "cls", "confidence", "score", "p_real",
+    "cls", "confidence", "score",
     "s_1u", "s_5a", "s_fractop", "s_fractop_bal", "s_fractop_bid", "s_pingpong", "s_phase",
     "e_1u", "e_5a", "e_fractop_bid", "e_pingpong", "e_phase",
     "review", "evidence",
@@ -23,26 +20,23 @@ def _cell(value):
     return str(value).replace("\t", " ").replace("\n", " ")
 
 
-def write_tsv(records, path, gate_classes=(), annotated=False, ncrna=False):
-    """`gate_classes` appends one gate_<class> column (0/1) per class, read off r.gates.
+def write_tsv(records, path, annotated=False, ncrna=False):
+    """One row per locus.
 
     `annotated` inserts annotation and annotation_support just before review;
     off, the file is byte-identical to a run without annotation layers.
     `ncrna` likewise inserts ncrna_fraction before review.
     """
-    gate_classes = list(gate_classes)
     cols = list(_COLS)
     if annotated:
         i = cols.index("review")
         cols[i:i] = ["annotation", "annotation_support"]
     if ncrna:
         cols.insert(cols.index("review"), "ncrna_fraction")
-    head = cols + [f"gate_{c}" for c in gate_classes]
     with open(path, "w") as fh:
-        fh.write("\t".join(head) + "\n")
+        fh.write("\t".join(cols) + "\n")
         for r in records:
             cells = [_cell(getattr(r, c)) for c in cols]
-            cells += [str(int(bool(r.gates.get(c)))) for c in gate_classes]
             fh.write("\t".join(cells) + "\n")
 
 

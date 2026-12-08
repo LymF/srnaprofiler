@@ -21,7 +21,7 @@ Payload (JSON in <script id="report-data">), read by the front end:
     ctx [reads_pct, conf_pct|null] (percentiles among shown clusters),
     ck [class, [status, observed text], ...] class checklist, rows in meta.cl[class] order
       (status: 1 met, 0 not met, 2 not available, 3 not tested; class is the nearest class
-      for an ambiguous cluster; absent for miRNA, other and ML-ambiguous), see report_checks,
+      for an ambiguous cluster; absent for miRNA and other), see report_checks,
     sig: {"err":1} | {"none":1} | quantised figure data:
       n total aligned reads the panels are drawn from (int), nd weighted reads at
       the dominant length (logo and sizes panel), dom dominant length, nb number
@@ -63,7 +63,7 @@ Payload (JSON in <script id="report-data">), read by the front end:
       nb bins, k size classes, "+"/"-" {class: [max, ints 0..99]}, e 5' ends {"+","-"}),
       200 bins at most. Without --annotation there is no gm, and no meta.gm or meta.flank
       either (the payload is the same as before the option existed).
-  meta: title, floor, n_total, kingdom, mode, version, github, tagline, install
+  meta: title, floor, n_total, kingdom, version, github, tagline, install
     (two lines), defining {class: [check keys the class is decided by]}, conf_min,
     conf_k, dot_names, dot_legend, kt, n_hidden, capped, n_detail, reads_shown, summary,
     cl {class: [[check name key, rule text], ...]} the checklist rows per class,
@@ -268,7 +268,7 @@ def _payload(sel, summary, signals, title, mirna=None, genome=None, flank=None,
         "library": lib, "counts": counts, "warnings": rt.warnings(sel, summary),
         "rows": rows, "details": details, "strings": S,
         "meta": {"title": title, "floor": _n(sel.floor), "n_total": sel.n_total,
-                 "kingdom": kingdom, "mode": sel.mode,
+                 "kingdom": kingdom,
                  "version": version.__version__, "github": S["ui.about.github"],
                  "tagline": S["ui.about.tagline"],
                  "install": [S["ui.about.install.1"], S["ui.about.install.2"]],

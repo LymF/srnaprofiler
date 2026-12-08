@@ -30,8 +30,7 @@ def run(args: argparse.Namespace) -> int:
     from benchmark.orchestrate import run_benchmark_library
     try:
         path = run_benchmark_library(args.library, args.manifest, args.data_dir,
-                                     args.results_dir, args.threads,
-                                     classifier=args.classifier, ml_model=args.ml_model)
+                                     args.results_dir, args.threads)
     except (ValueError, FileNotFoundError) as exc:
         print(exc, file=sys.stderr)
         return 1
@@ -60,44 +59,6 @@ def report(args: argparse.Namespace) -> int:
     return 0
 
 
-def ml_cv(args: argparse.Namespace) -> int:
-    from benchmark.ml.cv import cv_main
-    try:
-        n = cv_main(args.profile, [a for a in args.algorithms.split(",") if a],
-                    [v for v in args.variants.split(",") if v], args.seeds,
-                    args.results_dir, args.out, args.manifest, args.n_jobs)
-    except (ValueError, FileNotFoundError) as exc:
-        print(exc, file=sys.stderr)
-        return 1
-    print(f"{n} fold line(s) appended to {args.out / 'folds.jsonl'}")
-    return 0
-
-
-def ml_train(args: argparse.Namespace) -> int:
-    from benchmark.ml.train_final import train_final
-    try:
-        schema = train_final(args.profile, args.algorithm, args.variant, args.seed,
-                             args.output, args.results_dir, args.manifest)
-    except (ValueError, FileNotFoundError) as exc:
-        print(exc, file=sys.stderr)
-        return 1
-    print(f"{args.output} (classes {schema['classes']}, t={schema['threshold']})")
-    return 0
-
-
-def ml_select(args: argparse.Namespace) -> int:
-    from benchmark.ml.select import SelectionError, select
-    algs = [a for a in args.algorithms.split(",") if a] if args.algorithms else None
-    try:
-        select(args.folds, args.output, algs, args.seeds,
-               [v for v in args.variants.split(",") if v])
-    except SelectionError as exc:
-        print(exc, file=sys.stderr)
-        return 1
-    print(args.output)
-    return 0
-
-
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="benchmark")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -110,9 +71,6 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--data-dir", type=Path, default=default_data_dir())
     p.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS)
     p.add_argument("--threads", type=int, default=8)
-    p.add_argument("--classifier", choices=["rules", "ml"], default="rules")
-    p.add_argument("--ml-model", type=Path, default=None,
-                   help="model file for --classifier ml (default: ml.model of the rules YAML)")
     p.set_defaults(func=run)
     p = sub.add_parser("metrics", help="rebuild metrics.json from an existing results/<ACC>/work")
     p.add_argument("--library", required=True)
@@ -124,33 +82,6 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
     p.add_argument("--out", type=Path, default=DEFAULT_RESULTS / "REPORT.md")
     p.set_defaults(func=report)
-    p = sub.add_parser("ml-cv", help="cross-validate the ML classifiers (resumable)")
-    p.add_argument("--profile", choices=["arthropod", "plant"], required=True)
-    p.add_argument("--algorithms", default="all", help="comma list or 'all'")
-    p.add_argument("--variants", default="main,stack,repro")
-    p.add_argument("--seeds", type=int, default=5)
-    p.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS)
-    p.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
-    p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--n-jobs", type=int, default=8)
-    p.set_defaults(func=ml_cv)
-    p = sub.add_parser("ml-select", help="apply the selection rule to folds.jsonl")
-    p.add_argument("--folds", type=Path, required=True)
-    p.add_argument("-o", "--output", type=Path, required=True)
-    p.add_argument("--seeds", type=int, default=None,
-                   help="seeds the run must contain (default: the largest recorded in folds.jsonl)")
-    p.add_argument("--variants", default="main,stack,repro")
-    p.add_argument("--algorithms", default=None, help="comma list to rank (default: all in file)")
-    p.set_defaults(func=ml_select)
-    p = sub.add_parser("ml-train", help="freeze a model on all tuning rows of a profile")
-    p.add_argument("--profile", choices=["arthropod", "plant"], required=True)
-    p.add_argument("--algorithm", required=True)
-    p.add_argument("--variant", default="main")
-    p.add_argument("--seed", type=int, default=0)
-    p.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS)
-    p.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
-    p.add_argument("-o", "--output", type=Path, required=True)
-    p.set_defaults(func=ml_train)
     return parser
 
 

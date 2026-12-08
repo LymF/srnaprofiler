@@ -15,14 +15,13 @@ from ncrna import apply_ncrna, check_ncrna_bam, validate_ncrna_config
 from reporter import write_tsv, write_gff3, write_run_json, write_fragments_tsv
 from utils import log
 
-_enabled_classes = RuleScorer.enabled_classes   # stays real when tests stub RuleScorer
-
-
 # Resident bytes per alignment, measured: 339 B (Drosophila), 192 B (Arabidopsis).
 _BYTES_PER_ALIGNMENT = 340
 
 
 DEFAULT_PAD = 500
+
+_enabled_classes = RuleScorer.enabled_classes   # stays real when tests stub RuleScorer
 
 
 def resolve_pad(cli_pad, config):
@@ -79,17 +78,6 @@ def safe_thread_count(requested, ref_alignments, available_mb, headroom=0.8):
             break
         fits += 1
     return max(1, min(requested, fits))
-
-
-def resolve_ml_model(cli_path, config):
-    """--ml-model, else the YAML `ml.model`; a relative YAML path is taken from the repo root."""
-    if cli_path:
-        return Path(cli_path)
-    rel = (config.get("ml", {}) or {}).get("model")
-    if not rel:
-        raise ValueError("--classifier ml needs --ml-model (the config has no ml.model)")
-    p = Path(rel)
-    return p if p.is_absolute() else Path(__file__).resolve().parent / p
 
 
 def parse_mirna_bed(path):
@@ -249,21 +237,10 @@ def run_classify(args):
     if mirna_intervals:
         mark_mirna(records, mirna_intervals)
 
-    if getattr(args, "classifier", "rules") == "ml":
-        import mlclassify   # lazy: rules mode must not need scikit-learn
-        model_path = resolve_ml_model(getattr(args, "ml_model", None), config)
-        log(f"--classifier ml: {model_path}", "INFO")
-        scorer = RuleScorer(config)
-        mlclassify.load(model_path).decide_all(records, scorer)
-    else:
-        scorer = RuleScorer(config)
-        for r in records:
-            if r.cls != "miRNA":
-                scorer.decide(r)
-    # The biology gate per enabled class, in both modes: the benchmark reads these
-    # columns because the size evidence needs size_counts, which the TSV cannot carry.
+    scorer = RuleScorer(config)
     for r in records:
-        r.gates = scorer.gate_flags(r)
+        if r.cls != "miRNA":
+            scorer.decide(r)
 
     if annotation_specs:
         counts_by_support = apply_annotation(records, layers, ann_cfg)
@@ -275,7 +252,7 @@ def run_classify(args):
         log(f"--ncrna-bam: {flagged} loci flagged for review, with more than "
             f"{ncrna_cfg['max_fraction']:.0%} of their reads removed as structural RNA", "INFO")
 
-    write_tsv(records, base + ".clusters.tsv", list(_enabled_classes(config)),
+    write_tsv(records, base + ".clusters.tsv",
               annotated=bool(annotation_specs), ncrna=bool(ncrna_bam))
     write_fragments_tsv(fragments, base + ".fragments.tsv")
     frag_mass = sum(f["reads"] for f in fragments)
@@ -287,5 +264,6 @@ def run_classify(args):
     write_gff3(records, base + ".clusters.gff3", annotated=bool(annotation_specs),
                ncrna=bool(ncrna_bam))
     params = _run_params(args)
+    params["classes"] = list(_enabled_classes(config))
     write_run_json(params, base + ".run.json")
     log(f"Written: {base}.clusters.tsv / .gff3 / .run.json", "INFO")

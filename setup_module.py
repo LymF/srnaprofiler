@@ -354,7 +354,6 @@ CONDA_PACKAGES = [
     "pysam", "pyyaml", "biopython", "pandas", "numpy", "scipy",
     "matplotlib", "pybedtools", "tqdm", "pytest",
     "logomaker",                          # classplots sequence logos
-    "scikit-learn", "lightgbm", "joblib",  # classify --classifier ml
 ]
 
 MIRDP2_URL = ("https://cfhcable.dl.sourceforge.net/project/mirdp2/"

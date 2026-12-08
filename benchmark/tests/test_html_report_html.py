@@ -20,7 +20,7 @@ def mk(name="c1", reads=500, cls="piRNA", e=None, **kw):
                 cls=cls, confidence=0.9, dicer_call=26, size_purity=0.8, frac_top=0.8,
                 pct_1u=0.8, pct_10a=0.5, pingpong_z=3.0, phase_pvalue=0.5,
                 multimap_frac=0.1, unique_frac=0.9, review=False, major_rna="UGAUCG",
-                evidence="", e=ev, gates={"piRNA": True, "miRNA": False},
+                evidence="", e=ev,
                 has_evidence=any(v is not None for v in ev.values()))
     base.update(kw)
     return Cluster(**base)
@@ -283,7 +283,7 @@ def test_meta_is_kingdom_aware(tmp_path):
     m = data_of(html)["meta"]
     assert m["kingdom"] == "animal" and m["conf_min"] == 0.5 and m["conf_k"] == 2
     assert "piRNA" in m["kt"]["sizes"] and m["dot_names"][2] == rt.STRINGS["ui.dot.10a"]
-    p = mk(cls="hcsiRNA", gates={"hcsiRNA": True, "siRNA": False})
+    p = mk(cls="hcsiRNA")
     _, html, _ = build(tmp_path, [p])
     d = data_of(html)
     assert d["meta"]["kingdom"] == "plant" and d["meta"]["conf_min"] == 0.25
@@ -513,7 +513,7 @@ def test_footer_is_worded_by_kingdom(tmp_path):
     _, html, _ = build(tmp_path, [mk()])
     foot = re.search(r'<footer class="rpt-srna-footer">(.*?)</footer>', html, re.S).group(1)
     assert "ping-pong" in foot and "position 10" in foot and "5&#x27;A" not in foot
-    p = mk(cls="hcsiRNA", gates={"hcsiRNA": True, "siRNA": False})
+    p = mk(cls="hcsiRNA")
     _, html, _ = build(tmp_path, [p])
     foot = re.search(r'<footer class="rpt-srna-footer">(.*?)</footer>', html, re.S).group(1)
     assert "ping-pong" not in foot and "position 10" not in foot

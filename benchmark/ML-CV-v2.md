@@ -1,5 +1,9 @@
 # ML classifier v2 (biology-gated): cross-validation on tuning data and maize report
 
+> **The ML classifier was removed from the pipeline on 2026-12-08.** The rules are the only
+> classifier. This report is kept as a record; the code that produced it is at the git tag
+> `ml-last`.
+
 Cross-validation of the 12 algorithms of `ML-CV.md` against the rules classifier, rerun with the biology gate (spec `docs/superpowers/specs/2026-11-09-ml-v2-biology-gated-design.md`), selection criterion v3 and the R28 gate (rules' winner checks plus phasing for phase-defined classes). Tuning libraries only. The maize section at the end is a **report-only** run on a test set already spent on the v1 model (`RESULTS-ml.md`); it was not used to choose anything. Bombyx was run once at the end (section 6).
 
 ## 1. Provenance

@@ -279,7 +279,7 @@ def test_contig_absent_from_annotation(tmp_path):
 def test_plain_report_exact_keys(tmp_path):
     report_cli.run_report(base.args_for(tmp_path))
     p = payload(tmp_path)
-    assert set(p["meta"]) == {"title", "floor", "n_total", "kingdom", "mode", "version",
+    assert set(p["meta"]) == {"title", "floor", "n_total", "kingdom", "version",
                               "github", "tagline", "install", "defining", "conf_min",
                               "conf_k", "dot_names", "dot_legend", "kt", "n_hidden",
                               "capped", "n_detail", "cl", "reads_shown", "summary"}

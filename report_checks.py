@@ -119,7 +119,7 @@ def checklist(c, kingdom="animal"):
     """[class, [status, observed], ...] for a cluster, or None when there is nothing to list.
 
     A resolved class lists its own checks; an ambiguous cluster the checks of the nearest
-    class named in its evidence trail (none for an ML call without one). miRNA comes from
+    class named in its evidence trail (none when it names none). miRNA comes from
     the miRDeep2 hairpin search and has no read-signature checks.
     """
     S = rt.STRINGS

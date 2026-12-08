@@ -1,5 +1,9 @@
 # ML classifier: cross-validation on tuning data
 
+> **The ML classifier was removed from the pipeline on 2026-12-08.** The rules are the only
+> classifier. This report is kept as a record; the code that produced it is at the git tag
+> `ml-last`.
+
 Cross-validation of 12 machine-learning algorithms against the rules classifier, on the tuning libraries only, for the two rules profiles (plant, arthropod). Design and success criterion: `docs/superpowers/specs/2026-11-07-ml-classifier-design.md` (sections 6 to 8). The test libraries (Bombyx, maize) were not used for anything below. Format follows `benchmark/RESULTS-run6.md`.
 
 ## 1. Provenance

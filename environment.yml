@@ -45,9 +45,6 @@ dependencies:
   - matplotlib
   - pybedtools
   - tqdm
-  - scikit-learn   # classify --classifier ml
-  - lightgbm
-  - joblib
   - pip
   - pip:
       - logomaker   # sequence logos in classplots

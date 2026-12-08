@@ -23,7 +23,6 @@ Two optional layers sit on top of the signature call and never change a class:
 | part | state |
 |---|---|
 | signature classifier (rules), plant and animal | stable; the benchmark runs on it |
-| `--classifier ml` | optional, needs a trained model |
 | `mirna` (miRDeep2 / miRDeep-P2) | stable |
 | `report` | stable; checked in headless Chrome on real Drosophila and Arabidopsis libraries |
 | `classify --annotation` | stable; without it the outputs are byte-identical to a run from before the layer existed, so benchmark numbers stay valid |
@@ -115,19 +114,7 @@ mirdeep-p2 for plants; the wrong one halves precision), `-g/--genome`, `--index-
 **`classify`** — `--sam` (SAM or BAM), `-g/--genome`, `--mincov` (seeding depth in **reads per
 million**, default 1.0), `--pad` (island extension in bp; sets the merge distance, and with `trim_to_reads` the reported bounds come from the reads), `--config` (`rules.yaml` or
 `rules.plant.yaml`), `--mirna-loci` (BED), `--organelle-contigs` (comma-separated contig names
-to drop), `--norm`, `--threads`, `--classifier {rules,ml}` (default `rules`) and `--ml-model`.
-
-**Optional ML classifier.** `--classifier ml` replaces the rule scoring with a trained model
-that gives each locus a class (or `ambiguous` when its top probability is below the model's
-threshold) and `p_real`, the probability that the locus is a real small-RNA locus. Loci carved
-from `--mirna-loci` keep `miRNA` and get `p_real = NA`. `--ml-model` points to the `.joblib`;
-by default it is the `ml.model` key of `--config` (`models/arthropod.joblib` for `rules.yaml`,
-`models/plant.joblib` for `rules.plant.yaml`), read from the repo root. A `<model>.schema.json`
-(features, classes, threshold, algorithm, seed, commit) must sit beside it, and its feature list
-must equal `mlfeatures.FEATURES`. The default `rules` mode needs none of the packages below:
-`pip install scikit-learn joblib` (plus `xgboost` or `lightgbm` if the model uses them). Models
-are produced by `python -m benchmark ml-train --profile {arthropod,plant} --algorithm <name>
--o models/<profile>.joblib`.
+to drop), `--norm` and `--threads`.
 
 **`classplots`** — `--clusters` (the `.clusters.tsv`), `--bam`, `--top-n`, `--classes`,
 `--region`, `--logo-format`.
@@ -242,7 +229,8 @@ The BAM must be indexed (`samtools index`); without the index `report` stops wit
 The floor only filters the view. It does not change how loci are called or classified.
 
 The kingdom (animal or plant) is detected from the clusters file: a run counts as plant when the
-table has a plant-only class (`phasiRNA`, `phasiRNA24`, `hcsiRNA`) as a `gate_*` column or a call.
+`<prefix>.run.json` beside it lists a plant-only class (`phasiRNA`, `phasiRNA24`, `hcsiRNA`) or
+the table calls one.
 The class definitions are read from the shipped `rules.yaml` / `rules.plant.yaml`, so a run with a
 custom `--config` may define classes differently. The evidence dots and strip use display-only
 cutoffs, stated in the page footer; they are not the classifier's thresholds. Run `classify` with
@@ -269,9 +257,7 @@ so they follow what the classifier does:
   density row shows `density_pvalue`; a table from before these columns existed falls back to
   the locus window (end minus start) and shows no density value.
 - An **ambiguous** cluster lists the checks of its nearest class, so you can see which failed;
-  criteria are *Not tested* when the size already failed, as in the classifier. An ambiguous
-  call from `--classifier ml` has no nearest class and no checklist. For an ML call the rows are
-  the class's basic checks and the evidence rows are for reference.
+  criteria are *Not tested* when the size already failed, as in the classifier.
 - **miRNA** clusters get one line instead: the class comes from the miRDeep2 hairpin search.
 
 The rows reflect the shipped rules files; a run with a custom `--config` may differ.
@@ -471,7 +457,6 @@ are larger by the multiplicity factor, 3.19× in one Drosophila library.
 | `multimap_frac`, `unique_frac` | share of alignments that are multi-mapping, and share of the mass from uniquely mapping reads. `unique_frac` near 0 marks a locus whose signature is borrowed from repeats |
 | `cls`, `confidence` | assigned class and softmax confidence |
 | `review` | true when the classes compete, the locus is too shallow, or evidence is thin. A flag to inspect, not a rejection |
-| `p_real` | `--classifier ml` only: probability the locus is real; `NA` in rules mode and for carved miRNA |
 | `score` | strength of the weakest defining evidence, in [0, 1]; a normalized Wilson lower bound against each signature's null, so it ranks reliability rather than sample size |
 | `s_1u`, `s_5a`, `s_fractop_bid`, `s_pingpong`, `s_phase` | the individual p-values, as −log10 |
 | `evidence` | which terms fired for the assigned class |

@@ -52,7 +52,6 @@ STRINGS = {
     "amb.criterion": "it looks most like {cls}, but it fails the {cls} cluster criterion: {list}.",
     "amb.crit.length": "the reads span less than the minimum cluster length",
     "amb.crit.density": "the reads are not denser than expected by chance",
-    "amb.ml": "the trained model did not pick a class: its top answer was 'other', no class it favoured passed that class's basic checks, or its score was below the cutoff.",
     "amb.generic": "it did not meet the requirements of any class.",
     "summary.empty": "No clusters passed the depth filter (at least {floor} reads).",
     "summary.main": "{n} clusters passed the depth filter (at least {floor} reads); the most common class is {top} ({k}).",
@@ -284,7 +283,6 @@ STRINGS = {
     "ui.detail.conflabel": "confidence {v}",
     "ui.detail.conf": "Evidence for this class against the others ({k} classes compared); {min} means no preference. Not a probability.",
     "ui.detail.conf.plant": "Evidence for this class against the others. Up to {k} classes compete; a class that fails its phasing test drops out, so the no-preference value is 1 divided by the classes left (as low as {min} when all {k} compete). Not a probability.",
-    "ui.detail.conf.ml": "The trained model's score for its top class. Not a probability.",
     "ui.detail.conf.mirna": "Set to 1 for miRNAs: the class comes from the miRDeep2 hairpin search.",
     "ui.detail.conf.amb": "Not shown: the stored value belongs to the nearest class, which was not assigned.",
     "ui.footer.animal": "The coloured evidence dots use display-only cutoffs, not the classifier's thresholds. 1U, strand, ping-pong and phasing scores: present at {present} or more, weak at {weak} or more. A at position 10: present at {p10} or more, weak at {w10} or more. Size consistency: present at {psize} or more, weak at {wsize} or more. Multimapping: moderate at {mmod} or more, high at {mhigh} or more. They only decide how a bar is worded in this report.",
@@ -295,7 +293,6 @@ STRINGS = {
     "ck.title": "Why {cls}",
     "ck.title.amb": "Why this is unresolved: checks for the nearest class, {cls}",
     "ck.mirna": "The class comes from the miRDeep2 hairpin search, so no read-signature checks apply.",
-    "ck.ml": "The class came from the trained model. These are the class's basic checks; the evidence rows are for reference.",
     "ck.note": "Evidence checks have no cutoff of their own: the classifier weighs them in a score, and a row is met here when its effect is above chance. The size window and cluster criteria are hard limits.",
     "ck.th.check": "Check",
     "ck.th.observed": "Observed",
@@ -488,8 +485,6 @@ def ambiguous_reason(c):
     """Why the classifier left the region unresolved, from its evidence trail."""
     S = STRINGS
     ev = c.evidence or ""
-    if ev.startswith("ml:"):
-        return S["amb.ml"]
     if not _NEAREST.search(ev):
         return S["amb.generic"]
     if c.dicer_call is None:

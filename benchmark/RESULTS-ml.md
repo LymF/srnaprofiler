@@ -1,5 +1,9 @@
 # ML classifier: one-shot test on held-out maize
 
+> **The ML classifier was removed from the pipeline on 2026-12-08.** The rules are the only
+> classifier. This report is kept as a record; the code that produced it is at the git tag
+> `ml-last`.
+
 One run of the plant random forest on the four held-out maize libraries, compared with the rules classifier on the same loci. Selection of the model: `benchmark/ML-CV.md` (tuning libraries only). Format follows `benchmark/RESULTS-run6.md`. Numbers are reported as obtained; nothing in the model, the code or the metrics was changed after seeing them.
 
 ## 1. What was tested

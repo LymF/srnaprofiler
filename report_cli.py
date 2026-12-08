@@ -199,7 +199,8 @@ def run_report(args):
         _need(args.qc_summary, "QC summary")
 
     clusters = report_data.load_clusters(args.clusters)
-    sel = report_data.select(clusters, args.min_reads, args.max_detail)
+    sel = report_data.select(clusters, args.min_reads, args.max_detail,
+                             classes=report_data.run_classes(args.clusters))
     log(f"report: {len(sel.shown)} clusters shown, {sel.n_hidden} hidden "
         f"(below {args.min_reads:g} reads) of {sel.n_total}", "INFO")
     if sel.capped:

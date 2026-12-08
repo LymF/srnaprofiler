@@ -30,7 +30,7 @@ def _cl(n, reads, conf):
                       confidence=conf, dicer_call=None, size_purity=None, frac_top=None,
                       pct_1u=None, pct_10a=None, pingpong_z=None, phase_pvalue=None,
                       multimap_frac=None, unique_frac=None, review=False, major_rna="",
-                      evidence="", e={}, gates={}, has_evidence=False)
+                      evidence="", e={}, has_evidence=False)
 
 
 def test_load_tolerates_old_columns(tmp_path):
@@ -39,7 +39,6 @@ def test_load_tolerates_old_columns(tmp_path):
     assert cl[0].has_evidence is False
     assert set(cl[0].e) == {"1u", "5a", "fractop_bid", "pingpong", "phase"}
     assert all(v is None for v in cl[0].e.values())
-    assert cl[0].gates == {}
     assert cl[0].review is True and cl[0].reads == 500.0 and cl[0].dicer_call == 22
 
 
@@ -48,12 +47,11 @@ def test_na_and_N_become_none(tmp_path):
     assert cl[0].dicer_call is None and cl[0].frac_top is None
 
 
-def test_evidence_and_gates(tmp_path):
-    cols = OLD + ["e_1u", "e_5a", "e_fractop_bid", "e_pingpong", "e_phase", "gate_miRNA"]
-    row = _row(e_1u=0.1, e_5a=0.2, e_fractop_bid=0.3, e_pingpong=0.4, e_phase="NA", gate_miRNA=1)
+def test_evidence_columns(tmp_path):
+    cols = OLD + ["e_1u", "e_5a", "e_fractop_bid", "e_pingpong", "e_phase"]
+    row = _row(e_1u=0.1, e_5a=0.2, e_fractop_bid=0.3, e_pingpong=0.4, e_phase="NA")
     cl = rd.load_clusters(_write(tmp_path / "a.tsv", [row], cols))[0]
     assert cl.has_evidence and cl.e["5a"] == 0.2 and cl.e["phase"] is None
-    assert cl.gates == {"miRNA": True}
 
 
 def test_select_floor():
@@ -113,26 +111,6 @@ def test_start_end_are_ints_and_none_safe(tmp_path):
     assert cl[0].start == 100 and isinstance(cl[0].start, int)
     assert cl[0].end == 250 and isinstance(cl[0].end, int)
     assert cl[1].start is None and cl[1].end is None
-
-
-def test_detect_kingdom_from_gates_or_classes():
-    a = _cl("a", 500, .9)
-    assert rd.detect_kingdom([a]) == "animal"
-    b = _cl("b", 500, .9)
-    b.gates = {"hcsiRNA": False, "siRNA": True}
-    assert rd.detect_kingdom([a, b]) == "plant"
-    c = _cl("c", 500, .9)
-    c.cls = "phasiRNA"
-    assert rd.detect_kingdom([c]) == "plant"
-    assert rd.select([a, b], 0).kingdom == "plant"
-    assert rd.select([a], 0).kingdom == "animal"
-
-
-def test_detect_mode():
-    a = _cl("a", 500, .9)
-    assert rd.detect_mode([a]) == "rules"
-    a.evidence = "ml:hgb"
-    assert rd.detect_mode([a]) == "ml"
 
 
 def test_select_puts_ambiguous_after_resolved():
@@ -199,3 +177,20 @@ def test_select_cap_unchanged_without_annotation():
     rows = [_cl(str(i), 1000, 1 - i / 200) for i in range(100)]
     s = rd.select(rows, 0, max_detail=50)
     assert [c.name for c in s.detail] == [str(i) for i in range(50)]
+
+
+def test_detect_kingdom_from_run_classes_or_calls():
+    from types import SimpleNamespace as NS
+    siRNA = [NS(cls="siRNA")]
+    assert rd.detect_kingdom(siRNA) == "animal"
+    assert rd.detect_kingdom(siRNA, ["siRNA", "hcsiRNA"]) == "plant"
+    assert rd.detect_kingdom(siRNA, ["siRNA", "piRNA"]) == "animal"
+    assert rd.detect_kingdom([NS(cls="phasiRNA")]) == "plant"
+
+
+def test_run_classes_reads_the_run_json_beside_the_table(tmp_path):
+    (tmp_path / "x.run.json").write_text('{"classes": ["hcsiRNA"]}')
+    assert rd.run_classes(str(tmp_path / "x.clusters.tsv")) == ["hcsiRNA"]
+    assert rd.run_classes(str(tmp_path / "y.clusters.tsv")) == []
+    (tmp_path / "z.run.json").write_text("not json")
+    assert rd.run_classes(str(tmp_path / "z.clusters.tsv")) == []

@@ -203,7 +203,7 @@ def test_capped_detail(tmp_path):
 
 
 def test_ambiguous_only(tmp_path):
-    cl = [mk(f"a{i}", cls="ambiguous", gates={"piRNA": False, "miRNA": False},
+    cl = [mk(f"a{i}", cls="ambiguous",
              evidence="nearest=piRNA; size=0.6") for i in range(4)]
     sel, d, r = go(tmp_path, cl)
     check_common(d, r)
@@ -215,10 +215,10 @@ def test_ambiguous_only(tmp_path):
 
 
 def test_plant_like(tmp_path):
-    cl = [mk("h1", cls="hcsiRNA", gates={"hcsiRNA": True}),
-          mk("h2", cls="hcsiRNA", gates={"hcsiRNA": True}),
-          mk("p1", cls="phasiRNA", gates={"phasiRNA": True}, dicer_call=21),
-          mk("m1", cls="miRNA", gates={"miRNA": True})]
+    cl = [mk("h1", cls="hcsiRNA"),
+          mk("h2", cls="hcsiRNA"),
+          mk("p1", cls="phasiRNA", dicer_call=21),
+          mk("m1", cls="miRNA")]
     sel, d, r = go(tmp_path, cl)
     check_common(d, r)
     assert d["meta"]["kingdom"] == "plant"
@@ -652,7 +652,7 @@ def test_phasing_offset_and_period_positions(tmp_path):
             sig["phasing"][s] = [0.0] * 100
             sig["phasing"][s][20] = 100.0             # a peak at offset 21
         return sig
-    cl = [mk("p1", cls="phasiRNA", gates={"phasiRNA": True}, dicer_call=21)]
+    cl = [mk("p1", cls="phasiRNA", dicer_call=21)]
     d, root = fig_svg(tmp_path, cl, make, "B")
     line = [e for e in root.iter() if "mk-line" in (e.get("class") or "")][0]
     pts = [tuple(map(float, p.split(","))) for p in re.findall(r"[ML]([\d.]+,[\d.]+)", line.get("d"))]
@@ -673,7 +673,7 @@ def test_pingpong_red_bar_is_ten_and_plant_is_grey(tmp_path):
     assert len(bars) == 30
     assert [k for k, v in bars.items() if v == "#e41a1c"] == ["9"]
     assert {v for k, v in bars.items() if k != "9"} == {"#999999"}
-    plant = [mk("h1", cls="hcsiRNA", gates={"hcsiRNA": True})]
+    plant = [mk("h1", cls="hcsiRNA")]
     _, root = fig_svg(tmp_path, plant, make, "D")
     fills = {e.get("fill") for e in root.iter() if "mk-bar" in (e.get("class") or "")}
     assert fills == {"#999999"}
@@ -828,7 +828,7 @@ def test_tablist_keyboard(tmp_path):
 
 
 def test_ambiguous_strip_is_neutral_but_shows_values(tmp_path):
-    cl = [mk("a0", cls="ambiguous", gates={"piRNA": False, "miRNA": False},
+    cl = [mk("a0", cls="ambiguous",
              evidence="nearest=piRNA; size=0.6")]
     _, text, d = page(tmp_path, cl)
     r = run_js(tmp_path, text, """
@@ -948,7 +948,7 @@ def test_checklist_mirna_has_one_line(tmp_path):
 
 
 def test_checklist_plant_and_old_tsv(tmp_path):
-    d, r = ck_page(tmp_path, [mk("h", cls="hcsiRNA", dicer_call=24, gates={"hcsiRNA": True},
+    d, r = ck_page(tmp_path, [mk("h", cls="hcsiRNA", dicer_call=24,
                                   start=0, end=300)])
     assert len(r["rows"]) == 2
     cl = [mk("o", cls="siRNA", dicer_call=21, e={}, has_evidence=False)]

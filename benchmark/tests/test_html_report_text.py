@@ -6,14 +6,14 @@ from report_data import Cluster, Selection
 _E = ("1u", "5a", "fractop_bid", "pingpong", "phase")
 
 
-def mk(cls="piRNA", purity=0.8, e=None, gates=None, **kw):
+def mk(cls="piRNA", purity=0.8, e=None, **kw):
     ev = {k: None for k in _E}
     ev.update(e or {})
     base = dict(name="c1", chrom="chr1", start=1, end=100, reads=500, reads_rpm=5.0,
                 cls=cls, confidence=0.9, dicer_call=0, size_purity=purity, frac_top=0.8,
                 pct_1u=0.8, pct_10a=0.5, pingpong_z=3.0, phase_pvalue=0.5,
                 multimap_frac=0.1, unique_frac=0.9, review=False, major_rna="",
-                evidence="", e=ev, gates=gates or {}, has_evidence=bool(e))
+                evidence="", e=ev, has_evidence=bool(e))
     base.update(kw)
     return Cluster(**base)
 
@@ -127,8 +127,6 @@ def test_ambiguous_reason_from_evidence():
     assert "19" in size["unresolved"] and "siRNA" in size["unresolved"]
     nosize = rt.explain(mk(cls="ambiguous", dicer_call=None, evidence="nearest=siRNA; size=0.0"))
     assert nosize["unresolved"] == rt.STRINGS["amb.nosize"]
-    ml = rt.explain(mk(cls="ambiguous", evidence="ml:hgb"))
-    assert ml["unresolved"] == rt.STRINGS["amb.ml"]
     other = rt.explain(mk(cls="ambiguous", evidence="something new"))
     assert other["unresolved"] == rt.STRINGS["amb.generic"]
     assert crit["verdict"] == "verdict.ambiguous"

@@ -2261,7 +2261,7 @@
     return h("section", "rpt-srna-ck", [
       h("h3", "rpt-srna-h", T(r.c === "ambiguous" ? "ck.title.amb" : "ck.title", {cls: ck[0]})),
       h("div", "rpt-srna-scroll", h("table", "rpt-srna-table", [h("thead", "", head), tb])),
-      note(T("ck.note")), META.mode === "ml" ? note(T("ck.ml")) : null]);
+      note(T("ck.note"))]);
   }
   // ---- miRNA hairpin: precursor, fold, reads and numbers (a miRNA cluster matched to --mirna) ----
   // Segment colours follow miRDeep2 (mature red, loop yellow, star purple), taken from the palette
@@ -2571,8 +2571,7 @@
     box.appendChild(back);
     var conf = h("span", "rpt-srna-conf", T("ui.detail.conflabel", {v: confText(r)}));
     conf.setAttribute("title", r.c === "ambiguous" ? T("ui.detail.conf.amb") :
-      r.c === "miRNA" ? T("ui.detail.conf.mirna") : META.mode === "ml" ?
-      T("ui.detail.conf.ml") : T(META.kingdom === "plant" ? "ui.detail.conf.plant" : "ui.detail.conf",
+      r.c === "miRNA" ? T("ui.detail.conf.mirna") : T(META.kingdom === "plant" ? "ui.detail.conf.plant" : "ui.detail.conf",
         {min: META.conf_min, k: META.conf_k}));
     var flag = null;
     if (r.rv) {

@@ -93,6 +93,6 @@ def test_default_data_dir_reuses_an_index_already_recorded(monkeypatch, tmp_path
     assert sm.default_data_dir().endswith("data")
 
 
-@pytest.mark.parametrize("pkg", ["fastp", "mirdeep2", "mirscore", "logomaker", "scikit-learn", "lightgbm"])
+@pytest.mark.parametrize("pkg", ["fastp", "mirdeep2", "mirscore", "logomaker"])
 def test_setup_installs_what_the_commands_use(pkg):
     assert pkg in sm.CONDA_PACKAGES

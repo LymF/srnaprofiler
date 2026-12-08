@@ -33,12 +33,6 @@ decision:
   # min_margin below that never fires on its own. Kept because it becomes
   # meaningful again as soon as a third class is added.
   min_margin: 0.15
-  # Spec v2 s2.1 (ruling R28): a class defined by phasing gets an ML call only
-  # with phasing shown: phasing test p <= this value, or >= phase_x0 cycles in
-  # register. Same level as phase_max_pvalue and the proTRAC density test. Other
-  # defining evidence is not gated (R27 gated all of it and capped ML recall).
-  # Read by RuleScorer.passes_gate only; rules mode ignores it.
-  ml_gate_max_pvalue: 0.01
   # Weighted (1/NH) read count below which a locus is flagged for review.
   # Raising it does not help: it only relabels loci without retaining more
   # signal (see the calibration table in the README) — filter noise with
@@ -99,7 +93,3 @@ annotation:
 ncrna:
   max_fraction: 0.5
   nudge: 0.05
-
-# Model used by `classify --classifier ml` (path from the repo root; --ml-model overrides). Ignored in the default rules mode.
-ml:
-  model: models/arthropod.joblib

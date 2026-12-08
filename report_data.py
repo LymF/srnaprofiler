@@ -1,6 +1,7 @@
 """Data layer for the HTML report: read clusters.tsv and apply the depth floor."""
 import csv
 import functools
+import json
 import os
 import statistics
 from dataclasses import dataclass, field
@@ -8,7 +9,7 @@ from dataclasses import dataclass, field
 import yaml
 
 _E_KEYS = ("1u", "5a", "fractop_bid", "pingpong", "phase")
-# Classes only the plant config has; their gate_* columns or calls mark a plant run.
+# Classes only the plant config has: enabled or called, they mark a plant run.
 PLANT_CLASSES = ("phasiRNA", "phasiRNA24", "hcsiRNA")
 _RULES = {"animal": "rules.yaml", "plant": "rules.plant.yaml"}
 # defining_evidence names in the rules files -> report check keys
@@ -57,7 +58,6 @@ class Cluster:
     major_rna: str
     evidence: str
     e: dict = field(default_factory=dict)
-    gates: dict = field(default_factory=dict)
     has_evidence: bool = False
     pct_5a: float = None
     phase_number: float = None
@@ -82,8 +82,6 @@ def _row_to_cluster(row, has_evidence):
         review=row.get("review") == "True",
         major_rna=_str(row.get("major_rna")), evidence=_str(row.get("evidence")),
         e={k: _num(row.get(f"e_{k}")) for k in _E_KEYS},
-        gates={k[5:]: v == "1" for k, v in row.items()
-               if k.startswith("gate_") and _num(v) is not None},
         has_evidence=has_evidence,
         pct_5a=_num(row.get("pct_5a")),
         phase_number=_num(row.get("phase_number")),
@@ -101,21 +99,26 @@ def load_clusters(path):
         return [_row_to_cluster(r, has_ev) for r in rd]
 
 
-def detect_kingdom(clusters):
-    """"plant" when any plant-only class shows up as a gate_* column or a call.
+def run_classes(clusters_path):
+    """Class names classify ran with, from `<prefix>.run.json` beside the table ([] if none)."""
+    suffix = ".clusters.tsv"
+    if not str(clusters_path).endswith(suffix):
+        return []
+    try:
+        with open(str(clusters_path)[:-len(suffix)] + ".run.json") as fh:
+            return list(json.load(fh).get("classes") or [])
+    except (OSError, ValueError, AttributeError, TypeError):
+        return []
 
-    The TSV does not record which rules file classify used; the plant classes are
-    the only reliable trace of it. An old TSV with neither reads as "animal".
+
+def detect_kingdom(clusters, classes=()):
+    """"plant" when a plant-only class was enabled in the run or shows up as a call.
+
+    `classes` comes from run.json; without it, only the calls can tell.
     """
-    for c in clusters:
-        if c.cls in PLANT_CLASSES or any(k in PLANT_CLASSES for k in (c.gates or {})):
-            return "plant"
+    if any(k in PLANT_CLASSES for k in classes) or any(c.cls in PLANT_CLASSES for c in clusters):
+        return "plant"
     return "animal"
-
-
-def detect_mode(clusters):
-    """"ml" when classify ran with --classifier ml (evidence column "ml:<algorithm>")."""
-    return "ml" if any((c.evidence or "").startswith("ml:") for c in clusters) else "rules"
 
 
 @functools.lru_cache(maxsize=None)
@@ -160,7 +163,6 @@ class Selection:
     floor: float
     capped: bool
     kingdom: str = "animal"
-    mode: str = "rules"
 
 
 def _detail_set(shown, max_detail):
@@ -192,15 +194,14 @@ def _detail_set(shown, max_detail):
     return [c for c in shown if id(c) in chosen]
 
 
-def select(clusters, floor, max_detail=3000):
+def select(clusters, floor, max_detail=3000, classes=()):
     shown = [c for c in clusters if c.reads is not None and c.reads >= floor]
     # ambiguous rows carry the nearest class's confidence: list them after resolved ones
     shown.sort(key=lambda c: (c.cls == "ambiguous",
                               -(c.confidence if c.confidence is not None else -1.0), -c.reads))
     return Selection(shown=shown, detail=_detail_set(shown, max_detail), n_total=len(clusters),
                      n_hidden=len(clusters) - len(shown), floor=floor,
-                     capped=len(shown) > max_detail, kingdom=detect_kingdom(clusters),
-                     mode=detect_mode(clusters))
+                     capped=len(shown) > max_detail, kingdom=detect_kingdom(clusters, classes))
 
 
 def library_summary(clusters, fragments_path):

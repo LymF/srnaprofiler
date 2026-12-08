@@ -38,7 +38,7 @@ class ClusterRecord:
     s_fractop_bid: float = 0.0
     s_pingpong: float = 0.0
     s_phase: float = 0.0
-    # Effect strengths, in [0,1] -- what `score` is built from. TSV columns too (the ML gate reads them).
+    # Effect strengths, in [0,1] -- what `score` is built from. TSV columns too (the report reads them).
     e_1u: float = 0.0
     e_5a: float = 0.0
     e_fractop_bid: float = 0.0
@@ -61,47 +61,6 @@ class ClusterRecord:
     # bp from the first read start to the last read end (0 with no reads); None
     # when unknown (e.g. replayed .clusters.tsv without the column)
     read_span: Optional[int] = None
-    # per-strand size histogram: fraction of the locus's 1/NH mass per length
-    szp_18: float = 0.0
-    szp_19: float = 0.0
-    szp_20: float = 0.0
-    szp_21: float = 0.0
-    szp_22: float = 0.0
-    szp_23: float = 0.0
-    szp_24: float = 0.0
-    szp_25: float = 0.0
-    szp_26: float = 0.0
-    szp_27: float = 0.0
-    szp_28: float = 0.0
-    szp_29: float = 0.0
-    szp_30: float = 0.0
-    szp_31: float = 0.0
-    szp_32: float = 0.0
-    szp_33: float = 0.0
-    szp_34: float = 0.0
-    szp_35: float = 0.0
-    szm_18: float = 0.0
-    szm_19: float = 0.0
-    szm_20: float = 0.0
-    szm_21: float = 0.0
-    szm_22: float = 0.0
-    szm_23: float = 0.0
-    szm_24: float = 0.0
-    szm_25: float = 0.0
-    szm_26: float = 0.0
-    szm_27: float = 0.0
-    szm_28: float = 0.0
-    szm_29: float = 0.0
-    szm_30: float = 0.0
-    szm_31: float = 0.0
-    szm_32: float = 0.0
-    szm_33: float = 0.0
-    szm_34: float = 0.0
-    szm_35: float = 0.0
-    # read-start shape (None when unknown)
-    start_entropy: Optional[float] = None
-    top_start_frac: Optional[float] = None
-    starts_per_kb: Optional[float] = None
     # proTRAC density significance vs the chromosome; None when unknown
     density_pvalue: Optional[float] = None
     # classification
@@ -110,8 +69,6 @@ class ClusterRecord:
     review: bool = False
     class_scores: dict = field(default_factory=dict)
     evidence: str = ""
-    gates: dict = field(default_factory=dict)   # class -> passes_gate; gate_<class> TSV columns
-    p_real: Optional[float] = None   # ML mode only: probability the locus is a real small-RNA locus
     # annotation evidence (never changes cls): text summary and supports/conflicts/neutral/none
     annotation: str = ""
     annotation_support: str = "none"
