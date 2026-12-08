@@ -111,7 +111,6 @@ def test_gff3_escape_percent_first_and_whitespace(tmp_path):
 
 def _run_main(monkeypatch, argv):
     import srnaprofiler
-    monkeypatch.setattr(srnaprofiler, "check_dependencies", lambda: True)
     monkeypatch.setattr(sys, "argv", ["srnaprofiler"] + argv)
     srnaprofiler.main()
 

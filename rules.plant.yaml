@@ -168,6 +168,12 @@ annotation:
     phasiRNA24: {supports: [phas], conflicts: []}
     miRNA: {supports: [intergenic, gene_intron], conflicts: [te]}
 
+# classify --ncrna-bam: loci with more than max_fraction of their reads removed as
+# structural RNA lose `nudge` of confidence and are flagged. Not calibrated on data.
+ncrna:
+  max_fraction: 0.5
+  nudge: 0.05
+
 # Model used by `classify --classifier ml` (path from the repo root; --ml-model overrides). Ignored in the default rules mode.
 ml:
   model: models/plant.joblib

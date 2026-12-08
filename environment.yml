@@ -30,7 +30,6 @@ dependencies:
   - bedtools        # pybedtools backend
   - viennarna       # RNAfold binary AND the Python binding
   - mirdeep2        # arthropod miRNA engine
-  # RepeatMasker/RepeatModeler (annotate-loci, te-library) live in environment-te.yml
   # plots: the R scripts import these three by name
   - r-base
   - r-ggplot2
@@ -46,6 +45,9 @@ dependencies:
   - matplotlib
   - pybedtools
   - tqdm
+  - scikit-learn   # classify --classifier ml
+  - lightgbm
+  - joblib
   - pip
   - pip:
       - logomaker   # sequence logos in classplots

@@ -12,7 +12,7 @@ from version import __version__
 from qc import run_qc
 from mapping import run_mapping
 from mirna import run_mirna_analysis
-from setup_module import run_check, run_data, run_tools
+from setup_module import missing_tools
 from utils import (
     log, which, validate_prefix,
     DEFAULT_MIN_LEN, DEFAULT_QTRIM,
@@ -78,8 +78,6 @@ The order, and what each step is for:
   mirna       find and validate miRNA loci, so classify can carve them out
   classify    call loci, measure their signatures, assign a class
   classplots  look at the result: per-class and per-locus figures
-  annotate-loci  RepeatMasker / Infernal on the classified loci only (feeds --annotation)
-  te-library  build a TE library for a genome (RepeatModeler2) and drop gene contaminants
 
 A typical run:
 
@@ -213,7 +211,7 @@ themselves are defined there. Every module takes --help.
     # ==================== Setup Module ====================
     setup_parser = subparsers.add_parser(
         "setup",
-        help="Check the toolchain and prepare reference data",
+        help="Install the tools and reference data, or check them",
         description="Check that a run will work here, and prepare the "
                     "reference data the pipeline needs")
     setup_parser.add_argument(
@@ -236,10 +234,22 @@ themselves are defined there. Every module takes --help.
         metavar="PIPELINE",
         help="Record a miRDeep-P2 installed elsewhere instead of fetching one: "
              "patches its path bug and links the Rfam index it needs")
+    setup_parser.add_argument(
+        "--all",
+        action="store_true",
+        help="The default with no option: --tools, then the Rfam index (in --data "
+             "DIR, or ./data), then the check")
+
     def _setup(a):
+        # looked up on the module at run time
+        import setup_module as sm
+        if a.check:
+            sys.exit(sm.run_check(a))
+        if a.all or not (a.tools or a.data or a.mirdp2):
+            sys.exit(sm.run_all(a))
         if a.tools:
-            sys.exit(run_tools(a))
-        sys.exit(run_data(a) if (a.data or a.mirdp2) else run_check(a))
+            sys.exit(sm.run_tools(a))
+        sys.exit(sm.run_data(a))
 
     setup_parser.set_defaults(func=_setup)
 
@@ -313,7 +323,7 @@ themselves are defined there. Every module takes --help.
         "--ncrna-db",
         help="Bowtie1 index of structural RNA (build with "
              "extras/fetch_ncrna_db.sh); matching reads are dropped before the "
-             "genome alignment"
+             "genome alignment; they are aligned apart to <prefix>.ncrna_removed.bam"
     )
     map_align.add_argument(
         "--keep-unmapped",
@@ -482,6 +492,10 @@ themselves are defined there. Every module takes --help.
                     help="Model .joblib for --classifier ml (default: the `ml.model` "
                          "key of --config; a relative path is read from the repo root). "
                          "<model>.schema.json must sit beside it")
+    cl.add_argument("--ncrna-bam", dest="ncrna_bam", default=None,
+                    help="Reads removed as structural RNA (<prefix>.ncrna_removed.bam from "
+                         "mapping --ncrna-db). Adds the ncrna_fraction column and flags "
+                         "loci made mostly of them; the class is never changed")
     cl.add_argument("--annotation", action="append", dest="annotation", default=None,
                     metavar="LABEL:PATH",
                     help="Annotation layer used as evidence, repeatable. LABEL is "
@@ -598,139 +612,7 @@ themselves are defined there. Every module takes --help.
                     help="Skip the matplotlib QC summary")
     cp.set_defaults(func=run_classplots)
 
-    from annotate_loci import run_annotate_loci
-    al = subparsers.add_parser("annotate-loci",
-        help="Annotate the classified loci only: RepeatMasker (TE) and/or Infernal (structural RNA)",
-        formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog=(
-            "example:\n"
-            "  srnaprofiler annotate-loci --clusters run.clusters.tsv -g genome.fa \\\n"
-            "      -o out --species insects\n"
-            "  srnaprofiler classify ... --annotation te:out/loci.te.gff3\n"
-            "  srnaprofiler annotate-loci --clusters run.clusters.tsv -g genome.fa \\\n"
-            "      -o out -p loci --ncrna-cm Rfam.cm   # structural RNA (Infernal)\n"
-            "  srnaprofiler classify ... --annotation ncrna:out/loci.ncrna.gff3\n"
-        ))
-    al.add_argument("--clusters", required=True, help="classify .clusters.tsv")
-    al.add_argument("-g", "--genome", required=True, help="Genome FASTA")
-    al.add_argument("-o", "--outdir", required=True)
-    al.add_argument("-p", "--prefix", default="loci")
-    al.add_argument("--species", help="RepeatMasker -species (exactly one of "
-                                      "--species / --te-library)")
-    al.add_argument("--te-library", dest="te_library",
-                    help="Custom TE library FASTA (RepeatMasker -lib)")
-    al.add_argument("--ncrna-cm", dest="ncrna_cm",
-                    help="Rfam.cm: also scan the loci for structural RNA with Infernal "
-                         "cmscan (independent of --species/--te-library; at least one mode "
-                         "is required)")
-    al.add_argument("--ncrna-clanin", dest="ncrna_clanin",
-                    help="Rfam.clanin (adds --oclan --oskip to cmscan)")
-    al.add_argument("--ncrna-classes", dest="ncrna_classes",
-                    default="ambiguous,siRNA,phasiRNA,phasiRNA24,miRNA",
-                    help="Comma-separated locus classes to scan, or 'all' (default: "
-                         "%(default)s; hcsiRNA is most of the sequence and rarely a "
-                         "structural RNA)")
-    al.add_argument("--threads", type=int, default=4)
-    al.set_defaults(func=run_annotate_loci)
-
-    from te_library import run_te_library
-    tl = subparsers.add_parser("te-library",
-        help="Build a TE library for a genome (RepeatModeler2) and remove gene contaminants",
-        formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog=(
-            "example:\n"
-            "  srnaprofiler te-library -g genome.fa -o out -p sp --threads 32 \\\n"
-            "      --organelle-contigs Pt,Mt --genes genes.gff3\n"
-            "  srnaprofiler annotate-loci --clusters run.clusters.tsv -g genome.fa \\\n"
-            "      -o out --te-library out/sp-families.fa\n"
-        ))
-    tl.add_argument("-g", "--genome", required=True, help="Genome FASTA")
-    tl.add_argument("-o", "--outdir", required=True)
-    tl.add_argument("-p", "--prefix", required=True)
-    tl.add_argument("--threads", type=int, default=4)
-    tl.add_argument("--resume", action="store_true",
-                    help="Continue an interrupted RepeatModeler run (-recoverDir)")
-    tl.add_argument("--organelle-contigs", dest="organelle_contigs",
-                    help="Comma-separated contigs left out of the genome given to RepeatModeler")
-    tl.add_argument("--genes", help="Gene annotation (GFF3/GTF[.gz]); exons of its non-TE "
-                                    "genes are excluded from the library")
-    tl.add_argument("--exclude-fasta", dest="exclude_fasta", action="append",
-                    help="FASTA of sequences to exclude (repeatable), e.g. Rfam rRNA/tRNA")
-    tl.add_argument("--dfam-species", dest="dfam_species",
-                    help='Append curated Dfam families for this taxon ("Latin name")')
-    tl.add_argument("--families", help="Start from this library, skipping RepeatModeler")
-    tl.set_defaults(func=run_te_library)
-
     return parser
-
-
-def check_dependencies():
-    """Check for required dependencies."""
-    log("Checking dependencies...", "INFO")
-    
-    required = {
-        'qc': ['fastp or cutadapt'],  # fastqc is optional
-        'mapping': ['bowtie', 'bowtie-build', 'samtools'],
-        'clusters': ['python packages: pandas, numpy, matplotlib, biopython, pybedtools'],
-        'onlyplot': ['python packages: pandas, numpy, matplotlib, biopython, pybedtools'],
-        'mirna': ['bowtie-build', 'bowtie', 'fastq2fasta.pl', 'collapse_reads_md.pl', 
-                 'mapper.pl', 'miRDeep2.pl', 'quantifier.pl']
-    }
-    
-    missing = []
-    warnings = []
-    
-    # Check QC tools
-    if not which('fastp') and not which('cutadapt'):
-        missing.append('fastp or cutadapt (required for trimming)')
-    if not which('fastqc'):
-        warnings.append('fastqc (optional for QC reports)')
-    
-    # Check mapping tools
-    if not which('bowtie'):
-        missing.append('bowtie (required for mapping)')
-    if not which('bowtie-build'):
-        missing.append('bowtie-build (required for index building)')
-    if not which('samtools'):
-        missing.append('samtools (required for SAM processing)')
-    
-    # Check Python packages for clusters and onlyplot
-    py_packages = ['pandas', 'numpy', 'Bio', 'pybedtools']
-    for pkg in py_packages:
-        try:
-            if pkg == 'Bio':
-                __import__('Bio.SeqIO')
-            elif pkg == 'pybedtools':
-                __import__('pybedtools')
-            else:
-                __import__(pkg)
-        except ImportError:
-            missing.append(f'{pkg} (Python package for clusters/onlyplot)')
-    
-    # Check miRDeep2 dependencies (only for mirna module)
-    mirna_deps = ['fastq2fasta.pl', 'collapse_reads_md.pl', 'mapper.pl', 'miRDeep2.pl', 'quantifier.pl']
-    for dep in mirna_deps:
-        if not which(dep):
-            missing.append(f'{dep} (required for miRNA analysis)')
-    
-    # Report results
-    if missing:
-        log("Missing required tools:", "ERROR")
-        for tool in missing:
-            log(f"  - {tool}", "ERROR")
-    
-    if warnings:
-        log("Missing optional tools:", "WARN")
-        for tool in warnings:
-            log(f"  - {tool}", "WARN")
-    
-    if not missing and warnings:
-        log("All required dependencies found, but some optional tools are missing", "INFO")
-        log("Some features may have limited functionality", "INFO")
-    elif not missing:
-        log("All dependencies found", "INFO")
-    
-    return len(missing) == 0
 
 
 def main():
@@ -747,22 +629,13 @@ def main():
         import utils
         utils.LOG_LEVEL = "DEBUG"
     
-    # Check dependencies
-    all_deps_available = check_dependencies()
-    
-    if not all_deps_available and hasattr(args, 'subcmd'):
-        if args.subcmd in ['clusters', 'plots']:
-            log("Warning: Some dependencies for cluster/plot analysis are missing", "WARN")
-            log("Analysis may fail or have limited functionality", "WARN")
-        elif args.subcmd == 'mirna':
-            log("Error: Required dependencies for miRNA analysis are missing", "ERROR")
-            log("miRNA analysis cannot proceed", "ERROR")
-            sys.exit(1)
-        elif args.subcmd in ['qc', 'mapping']:
-            log("Error: Required dependencies are missing", "ERROR")
-            log("Analysis cannot proceed", "ERROR")
-            sys.exit(1)
-    
+    # Only what this command runs
+    missing = missing_tools(args)
+    if missing:
+        log(f"{args.subcmd} needs: {', '.join(missing)} (not found in PATH)", "ERROR")
+        log("Install everything with: python3 srnaprofiler.py setup", "ERROR")
+        sys.exit(1)
+
     # Run the selected module
     try:
         log(f"Starting {args.subcmd} module", "INFO")

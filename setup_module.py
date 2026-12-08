@@ -70,17 +70,6 @@ MODULE_TOOLS = {
         _tool("RNAplot", "optional: draws the 2D structure when the Python "
                          "binding of ViennaRNA is not installed"),
     ],
-    "annotate-loci": [
-        _tool("RepeatMasker", "optional: needed for `annotate-loci`"),
-        _tool("cmscan", "optional: needed for annotate-loci --ncrna-cm"),
-        _tool("cmpress", "optional: needed for annotate-loci --ncrna-cm"),
-    ],
-    "te-library": [
-        _tool("BuildDatabase", "optional: needed for `te-library` (RepeatModeler)"),
-        _tool("RepeatModeler", "optional: needed for `te-library`"),
-        _tool("minimap2", "optional: needed for `te-library` filtering"),
-        _tool("famdb.py", "optional: needed for `te-library --dfam-species`"),
-    ],
     "plots": [
         _tool("Rscript"),
         # Rscript on PATH says nothing about the libraries the scripts import.
@@ -90,6 +79,32 @@ MODULE_TOOLS = {
         _pkg("matplotlib"),
     ],
 }
+
+
+def missing_tools(args, which=None):
+    """External programs this command is about to run and cannot find.
+
+    Only what would stop it: optional extras (fastqc, miRScore, Rscript, RNAfold
+    in the report) are skipped with a warning by the module itself.
+    """
+    which = which or shutil.which
+    cmd = args.subcmd
+    need = []
+    if cmd == "mapping":
+        need = ["bowtie", "samtools"]
+        if args.genome:
+            need.append("bowtie-build")
+    elif cmd == "mirna":
+        need = ["bowtie", "bowtie-build"]
+        if args.engine == "mirdeep2":
+            need += ["fastq2fasta.pl", "collapse_reads_md.pl", "mapper.pl",
+                     "miRDeep2.pl", "quantifier.pl"]
+        else:
+            need.append("RNAfold")
+    missing = [name for name in need if not which(name)]
+    if cmd == "qc" and args.reads1 and not (which("fastp") or which("cutadapt")):
+        missing.append("fastp or cutadapt")
+    return missing
 
 
 def check_tool(name):
@@ -338,6 +353,8 @@ CONDA_PACKAGES = [
     "r-base", "r-ggplot2", "r-reshape2", "r-plyr",
     "pysam", "pyyaml", "biopython", "pandas", "numpy", "scipy",
     "matplotlib", "pybedtools", "tqdm", "pytest",
+    "logomaker",                          # classplots sequence logos
+    "scikit-learn", "lightgbm", "joblib",  # classify --classifier ml
 ]
 
 MIRDP2_URL = ("https://cfhcable.dl.sourceforge.net/project/mirdp2/"
@@ -395,7 +412,7 @@ def install_mirdeep_p2(dest=None):
     return pipeline
 
 
-def run_tools(args):
+def run_tools(args, verify=True):
     """Install what conda can, fetch what it cannot, and verify the result."""
     log(f"installing into {os.environ.get('CONDA_PREFIX', '(no env)')}", "INFO")
     subprocess.run(conda_install_command(CONDA_PACKAGES), check=True)
@@ -411,5 +428,28 @@ def run_tools(args):
             "`setup --data DIR` or it will predict nothing", "WARN")
     write_config({"mirdp2_pipeline": pipeline})
 
+    if not verify:
+        return 0
+    log("verifying...", "INFO")
+    return run_check(args)
+
+
+def default_data_dir():
+    """Where `setup` puts the reference data: the recorded index, else ./data."""
+    from utils import user_config
+
+    recorded = user_config().get("ncrna_db")
+    if recorded and rfam_index_ready(recorded):
+        return str(Path(recorded).parent)
+    return str(Path(__file__).resolve().parent / "data")
+
+
+def run_all(args):
+    """Tools, then reference data (miRDeep-P2 needs its index), then the check."""
+    run_tools(args, verify=False)
+    args.data = args.data or default_data_dir()
+    rc = run_data(args)
+    if rc:
+        return rc
     log("verifying...", "INFO")
     return run_check(args)

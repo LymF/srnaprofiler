@@ -11,6 +11,7 @@ from decider import RuleScorer, load_config
 
 from annotation import (apply_annotation, check_layer_specs, load_layers,
                         validate_annotation_config)
+from ncrna import apply_ncrna, check_ncrna_bam, validate_ncrna_config
 from reporter import write_tsv, write_gff3, write_run_json, write_fragments_tsv
 from utils import log
 
@@ -145,11 +146,13 @@ def select_contigs(chroms, exclude):
 
 
 def _run_params(args):
-    """run.json parameters: `annotation` is left out when unused, so runs
-    without layers keep the same file as before the option existed."""
+    """run.json parameters: `annotation` and `ncrna_bam` are left out when
+    unused, so runs without them keep the same file as before the options."""
     params = {k: v for k, v in vars(args).items() if not callable(v)}
     if params.get("annotation") is None:
         params.pop("annotation", None)
+    if params.get("ncrna_bam") is None:
+        params.pop("ncrna_bam", None)
     return params
 
 
@@ -160,6 +163,10 @@ def run_classify(args):
     os.makedirs(outdir, exist_ok=True)
     config = load_config(args.config)
     ann_cfg = validate_annotation_config(config.get("annotation")) if annotation_specs else None
+    ncrna_bam = getattr(args, "ncrna_bam", None)
+    if ncrna_bam:
+        check_ncrna_bam(ncrna_bam)
+    ncrna_cfg = validate_ncrna_config(config.get("ncrna")) if ncrna_bam else None
     ext_cfg = {"dicermin": 18, "dicermax": 35, "strand_cutoff": 0.8}
     ext_cfg.update(config.get("extractor", {}))
     ext_cfg["size_windows"] = class_size_windows(config)
@@ -263,8 +270,13 @@ def run_classify(args):
         log("annotation support: " + ", ".join(
             f"{k}={v}" for k, v in counts_by_support.items()), "INFO")
 
+    if ncrna_bam:
+        flagged = apply_ncrna(records, ncrna_bam, ncrna_cfg)
+        log(f"--ncrna-bam: {flagged} loci flagged for review, with more than "
+            f"{ncrna_cfg['max_fraction']:.0%} of their reads removed as structural RNA", "INFO")
+
     write_tsv(records, base + ".clusters.tsv", list(_enabled_classes(config)),
-              annotated=bool(annotation_specs))
+              annotated=bool(annotation_specs), ncrna=bool(ncrna_bam))
     write_fragments_tsv(fragments, base + ".fragments.tsv")
     frag_mass = sum(f["reads"] for f in fragments)
     total_mass = frag_mass + sum(r.reads for r in records)
@@ -272,7 +284,8 @@ def run_classify(args):
     log(f"{len(fragments)} fragments below the locus floor "
         f"({frag_mass:.0f} reads, {pct:.2f}% of the assigned read mass) "
         f"-> {base}.fragments.tsv", "INFO")
-    write_gff3(records, base + ".clusters.gff3", annotated=bool(annotation_specs))
+    write_gff3(records, base + ".clusters.gff3", annotated=bool(annotation_specs),
+               ncrna=bool(ncrna_bam))
     params = _run_params(args)
     write_run_json(params, base + ".run.json")
     log(f"Written: {base}.clusters.tsv / .gff3 / .run.json", "INFO")

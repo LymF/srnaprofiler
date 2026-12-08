@@ -115,6 +115,8 @@ class ClusterRecord:
     # annotation evidence (never changes cls): text summary and supports/conflicts/neutral/none
     annotation: str = ""
     annotation_support: str = "none"
+    # share of the locus read mass removed as structural RNA (classify --ncrna-bam)
+    ncrna_fraction: Optional[float] = None
 
     @property
     def length(self) -> int:

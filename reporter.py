@@ -23,17 +23,20 @@ def _cell(value):
     return str(value).replace("\t", " ").replace("\n", " ")
 
 
-def write_tsv(records, path, gate_classes=(), annotated=False):
+def write_tsv(records, path, gate_classes=(), annotated=False, ncrna=False):
     """`gate_classes` appends one gate_<class> column (0/1) per class, read off r.gates.
 
     `annotated` inserts annotation and annotation_support just before review;
     off, the file is byte-identical to a run without annotation layers.
+    `ncrna` likewise inserts ncrna_fraction before review.
     """
     gate_classes = list(gate_classes)
     cols = list(_COLS)
     if annotated:
         i = cols.index("review")
         cols[i:i] = ["annotation", "annotation_support"]
+    if ncrna:
+        cols.insert(cols.index("review"), "ncrna_fraction")
     head = cols + [f"gate_{c}" for c in gate_classes]
     with open(path, "w") as fh:
         fh.write("\t".join(head) + "\n")
@@ -60,7 +63,7 @@ def _gff3_escape(text):
     return text
 
 
-def write_gff3(records, path, annotated=False):
+def write_gff3(records, path, annotated=False, ncrna=False):
     with open(path, "w") as fh:
         fh.write("##gff-version 3\n")
         for r in records:
@@ -72,6 +75,8 @@ def write_gff3(records, path, annotated=False):
                 attrs += f";annotation_support={r.annotation_support}"
                 if r.annotation:
                     attrs += f";annotation={_gff3_escape(r.annotation)}"
+            if ncrna:
+                attrs += f";ncrna_fraction={r.ncrna_fraction}"
             fh.write("\t".join([
                 r.chrom, "srnaprofiler", r.cls or "unclassified",
                 str(r.start + 1), str(r.end), score_col,

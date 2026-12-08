@@ -29,7 +29,6 @@ Two optional layers sit on top of the signature call and never change a class:
 | `classify --annotation` | stable; without it the outputs are byte-identical to a run from before the layer existed, so benchmark numbers stay valid |
 | genome figure in `report` | stable; zoom, pan, table and SVG export |
 | `report --predict-orfs` | **experimental**: ORFs from the genome sequence, never used by the classifier |
-| `annotate-loci` (RepeatMasker on the loci only) | implemented and unit-tested; see the note in [Annotation](#annotation-optional) before relying on it |
 
 Real-data check of the annotation layer (class calls identical with and without it):
 a *Drosophila melanogaster* library with the Ensembl dm6 genes and the RepeatMasker track
@@ -46,13 +45,23 @@ conda env create -f environment.yml
 conda activate srnaprofiler
 ```
 
-Two tools conda cannot install are handled by the `setup` module:
+Then one command installs the rest:
+
+```bash
+python3 srnaprofiler.py setup
+```
+
+It installs the tools into the active conda environment, fetches and patches miRDeep-P2, builds the
+Rfam index in `./data` and checks the result. The index is the slow part: about 1.8 GB to download,
+2.9 GB on disk and about 2 h to build. It is skipped if it is already there. To do one part only:
 
 ```bash
 python3 srnaprofiler.py setup --check              # what is present, and which modules can run
-python3 srnaprofiler.py setup --tools              # miRDeep-P2 (SourceForge tarball + a one-line patch)
-python3 srnaprofiler.py setup --data DIR           # Rfam index for the ncRNA filter, ~2 h to build
+python3 srnaprofiler.py setup --tools              # tools and miRDeep-P2, no reference data
+python3 srnaprofiler.py setup --data DIR           # only the Rfam index, in DIR
 ```
+
+Each command asks only for the programs it runs: `classify`, for example, needs no external tool.
 
 `setup` records the paths it prepared in `~/.config/srnaprofiler/paths.yaml`, so `mapping` and
 `mirna` find them without flags.
@@ -85,8 +94,6 @@ predictions from `mirna`, is what keeps them labelled correctly.
 | `mapping` | align to the genome, optionally dropping structural RNA |
 | `mirna` | find and validate miRNA loci, so `classify` can carve them out |
 | `classify` | call loci, measure their signatures, assign a class (optionally with `--annotation`) |
-| `annotate-loci` | annotate transposons (RepeatMasker) and/or structural RNA (Infernal + Rfam) on the classified loci only, for organisms without an annotation |
-| `te-library` | build a TE library for a genome (RepeatModeler2) and drop gene contaminants, to feed `annotate-loci --te-library` |
 | `classplots` | look at the result: per-class and per-locus figures |
 | `report` | read the result: one offline HTML page with plain-language explanations |
 
@@ -344,6 +351,27 @@ just leave that part out. `--no-library-qc` skips the extra BAM pass and the who
 
 ---
 
+## Structural RNA fraction (optional)
+
+`mapping --ncrna-db` drops the reads matching structural RNA before the loci are called. It also
+aligns those reads apart, to `<prefix>.ncrna_removed.bam`. Give that file to `classify` to see how
+much of each locus was structural RNA:
+
+```
+srnaprofiler mapping ... --ncrna-db DIR/ncrna
+srnaprofiler classify ... --ncrna-bam out/PREFIX.ncrna_removed.bam
+```
+
+It adds `ncrna_fraction` to `clusters.tsv` and the GFF3: removed / (removed + kept) reads
+overlapping the locus, weighted 1/NH. Above `ncrna.max_fraction` (0.5) the confidence drops by
+`ncrna.nudge` (0.05) and `review` is set. The class is never changed, a low fraction adds no
+support, and `miRNA` and `ambiguous` calls get the value only. Both limits are defaults that have
+not been calibrated on data. The fraction says that reads resemble Rfam structural RNA, not which
+gene is there, and loci made only of removed reads are not reported. The HTML report does not show
+the value yet. Without `--ncrna-bam` the outputs are unchanged.
+
+---
+
 ## Annotation (optional)
 
 `classify --annotation LABEL:PATH` (repeatable) reads genome annotation as extra evidence for each
@@ -398,80 +426,8 @@ the class's `supports` evidence was loaded; with a gene layer only, piRNA and hc
 stay `neutral` (and a note is logged). A presence-type conflict (a miRNA locus overlapping a TE)
 needs only the te layer.
 
-**TE annotation without a whole-genome run.** `annotate-loci` runs RepeatMasker on the classified
-loci only, which is far cheaper than masking the genome:
-
-```
-srnaprofiler annotate-loci --clusters run.clusters.tsv -g genome.fa -o out -p loci --species insects
-srnaprofiler classify ... --annotation te:out/loci.te.gff3
-```
-
-RepeatMasker caps sequence ids at 50 characters, so the loci go in as `L1`, `L2`, ... and
-`out/loci.loci.map.tsv` (id, chrom, 0-based start, end) maps them back to the genome. A failed run
-removes its scratch files and can be rerun; only an existing `loci.te.gff3` blocks it.
-
-Use `--te-library` instead of `--species` for a custom library. RepeatMasker is an optional
-install (`environment-te.yml`, below).
-
-**Structural RNA on the loci.** `annotate-loci --ncrna-cm Rfam.cm` scans the loci with Infernal
-`cmscan` (Rfam GA thresholds) and writes `out/loci.ncrna.gff3`, which loads as an `ncrna` layer. On
-*A. thaliana* (22584 loci, Rfam 15) structural-RNA hits are rare in hcsiRNA loci (2.9%) but
-cover 40% of `ambiguous` loci (tRNA in 283 of 365), 16% of siRNA and 34% of miRNA loci (MIR families).
-hcsiRNA is 94% of the sequence (the other classes are 1 Mb of 20 Mb) and scanning all loci took
-1h48 (CPU shared), while the other classes cost minutes, so by default only
-`--ncrna-classes ambiguous,siRNA,phasiRNA,phasiRNA24,miRNA` are scanned; `all` scans every locus.
-
-```
-srnaprofiler annotate-loci --clusters run.clusters.tsv -g genome.fa -o out -p loci --ncrna-cm Rfam.cm
-srnaprofiler classify ... --annotation ncrna:out/loci.ncrna.gff3
-```
-
-Get the models from https://ftp.ebi.ac.uk/pub/databases/Rfam/CURRENT/Rfam.cm.gz (gunzip it) and,
-optionally, `--ncrna-clanin Rfam.clanin` (same directory; adds `--oclan --oskip`). `cmpress -F` runs
-once if the index is missing. The TE mode (`--species`/`--te-library`) and this mode are independent;
-give at least one, or both in one call. Infernal is optional (`environment-te.yml`).
-
-**Building a TE library (`te-library`).** Three routes to a TE annotation: (1) a curated
-library from Dfam/RepeatMasker (`annotate-loci --species`), enough for model clades; (2) a library built for
-the genome with `te-library`; (3) an annotation you already have (`--annotation te:...`). Measured on
-*A. thaliana*, Dfam 4.0 curated has 9 families and RepeatMasker with it found 0 TEs in 22584 loci
-(recall 0.2% against TAIR10); RepeatModeler2 on the genome (3h49, 32 threads) gave 631 families and,
-used in `annotate-loci`, 68.8% recall and 83.2% precision (130 s for the loci). RepeatModeler2 libraries
-can also hold multicopy gene families, so `te-library` filters them out. On that library the filter
-(24 s) dropped 102 families as genes and 1 as snRNA, and moved recall from 68.8% to 66.9% and precision
-from 83.2% to 87.4%; the hcsiRNA loci called TE by the library alone that sit on a gene exon fell from
-20.8% to 11.9%:
-
-```
-srnaprofiler te-library -g genome.fa -o OUTDIR -p PREFIX [--threads N] [--resume]
-    [--organelle-contigs Pt,Mt] [--genes GENES.gff3|gtf[.gz]] [--exclude-fasta FASTA ...]
-    [--dfam-species "Latin name"] [--families EXISTING.fa]
-srnaprofiler annotate-loci --clusters run.clusters.tsv -g genome.fa -o out --te-library OUTDIR/PREFIX-families.fa
-```
-
-Steps: write the nuclear genome (without `--organelle-contigs`); `BuildDatabase` + `RepeatModeler -LTRStruct`
-(`--resume` passes `-recoverDir` to an interrupted run; `--families` skips this step); drop each family
-that `minimap2 -x asm20` aligns to the exons of the non-TE genes (`--genes`) or to `--exclude-fasta`
-sequences with identity >= 0.80 over >= 50% of the family; families classed rRNA, tRNA, snRNA, scRNA
-or srpRNA are always dropped; optionally append curated Dfam families (`--dfam-species`, needs `famdb.py`).
-It writes `OUTDIR/PREFIX-families.fa` and `OUTDIR/PREFIX.te-library.report.tsv` (kept/dropped, reason,
-matched sequence per family). Without `--genes`/`--exclude-fasta` no sequence filtering happens.
-RepeatModeler, minimap2 and famdb.py are optional installs; `classify` and `report` never call them.
-
-**Installing the TE tools.** They live in their own environment, so the main one stays small:
-
-```
-conda env create -f environment-te.yml        # RepeatMasker, RepeatModeler2, rmblast, LTR tools, minimap2
-conda activate srnaprofiler-te
-```
-
-Run `annotate-loci` and `te-library` inside it (it also carries the Python packages srnaprofiler needs).
-RepeatMasker has no repeat database of its own. For `--species` it needs Dfam (FamDB): download
-`dfam40.0.h5.gz` and `dfam40.curated.consensus.0.h5.gz` (about 90 MB, curated consensi for all
-taxa) from https://www.dfam.org/releases/current/families/FamDB/, gunzip them into
-`<env>/share/RepeatMasker/Libraries/famdb/`, and set `FAMDB_DATA_DIR` in `<env>/share/famdb-*/famdb.conf`
-to that folder. `--te-library` needs no database at all. Check the coverage of your clade first
-(`famdb.py -i <dir> lineage -a "Genus species"`): *A. thaliana* has 9 curated families, *D. melanogaster* 399.
+The pipeline does not produce annotation: bring your own gene, TE, repeat or structural RNA
+files, from whatever tool or database you trust for your organism.
 
 Without `--annotation`, nothing changes: `classify` writes byte-identical outputs to a run before
 the layer existed, which is what keeps the benchmark numbers valid.

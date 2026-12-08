@@ -32,9 +32,10 @@ tools/
 # reference data built by `setup --data` (large, regenerable)
 data/
 
-# kept on disk only (removed from the repo in ca6ddc2)
+# kept on disk only (removed from the repo in ca6ddc2); setup_module runs the one script kept
 /tests/
-extras/
+extras/*
+!extras/fetch_ncrna_db.sh
 
 # benchmark outputs
 benchmark/results/

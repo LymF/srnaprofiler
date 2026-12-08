@@ -31,7 +31,8 @@ def count_reads(path: str) -> int:
 
 
 def build_ncrna_filter_cmd(db_prefix: str, reads_in: str, reads_out: str,
-                           threads: int = 1, fmt: str = "fasta") -> list:
+                           threads: int = 1, fmt: str = "fasta",
+                           removed_out: str = None) -> list:
     """bowtie command that keeps only the reads NOT matching the ncRNA database.
 
     tRNA, rRNA, snoRNA and snRNA fragments are abundant in a small RNA library
@@ -40,12 +41,15 @@ def build_ncrna_filter_cmd(db_prefix: str, reads_in: str, reads_out: str,
     with its abundance already wrong.
     """
     fmt_flag = "-f" if fmt == "fasta" else "-q"
-    return ["bowtie", "-v", "1", fmt_flag, "-p", str(threads),
-            "-x", db_prefix, reads_in, "--un", reads_out, "-S", "/dev/null"]
+    cmd = ["bowtie", "-v", "1", fmt_flag, "-p", str(threads),
+           "-x", db_prefix, reads_in, "--un", reads_out, "-S", "/dev/null"]
+    if removed_out:
+        cmd[-2:-2] = ["--al", removed_out]
+    return cmd
 
 
 def filter_ncrna_reads(db_prefix: str, reads_in: str, reads_out, threads: int = 1,
-                       fmt: str = "fasta") -> str:
+                       fmt: str = "fasta", removed_out=None) -> str:
     """Drop structural RNA reads; return the path to what survived."""
     if not check_bowtie_index(db_prefix):
         raise RuntimeError(f"ncRNA Bowtie index not found for prefix: {db_prefix}")
@@ -55,7 +59,8 @@ def filter_ncrna_reads(db_prefix: str, reads_in: str, reads_out, threads: int = 
 
     log(f"Filtering structural RNA against {db_prefix}", "INFO")
     run_command(build_ncrna_filter_cmd(db_prefix, str(reads_in), str(reads_out),
-                                       threads=threads, fmt=fmt))
+                                       threads=threads, fmt=fmt,
+                                       removed_out=str(removed_out) if removed_out else None))
 
     before = count_reads(str(reads_in))
     after = count_reads(str(reads_out))
@@ -346,6 +351,27 @@ def get_alignment_stats(sam_file: Path, threads: int = 1) -> dict:
     return stats
 
 
+def align_removed_reads(removed: Path, index_prefix: str, outdir: Path, prefix: str,
+                        args, fmt: str) -> Optional[str]:
+    """Align the structural-RNA reads to the genome, for `classify --ncrna-bam`.
+
+    Same settings as the main alignment, so the two masses are comparable.
+    """
+    if not removed.exists() or removed.stat().st_size == 0:
+        log("no structural RNA reads were removed, so there is no ncrna_removed.bam", "INFO")
+        return None
+    name = f"{prefix}.ncrna_removed"
+    sam = outdir / f"{name}.sam"
+    bam = outdir / f"{name}.bam"
+    log("Aligning the removed structural RNA reads, apart from the others", "INFO")
+    run_bowtie_alignment(index_prefix=index_prefix, reads1=str(removed), reads2=None,
+                         sam_out=sam, threads=args.threads, mismatches=args.mismatches,
+                         max_alignments=args.k, fmt=fmt, keep_unmapped=False, prefix=name)
+    convert_sam_to_bam(sam, bam, args.threads)
+    drop_sam(sam, bam)
+    return str(bam)
+
+
 def generate_mapping_report(stats: dict, outdir: Path, prefix: str) -> None:
     """Generate mapping statistics report."""
     report_file = outdir / f"{prefix}.mapping_report.txt"
@@ -499,8 +525,13 @@ def run_mapping(args) -> None:
             raise RuntimeError("--ncrna-db supports single-end reads only")
         ext = "fasta" if fmt == "fasta" else "fastq"
         filtered = outdir / f"{args.prefix}.ncrna_filtered.{ext}"
+        removed = outdir / f"{args.prefix}.ncrna_reads.{ext}"
+        # bowtie writes no --al file when nothing matches: drop what an earlier run left
+        for stale in (removed, outdir / f"{args.prefix}.ncrna_removed.bam",
+                      outdir / f"{args.prefix}.ncrna_removed.bam.bai"):
+            stale.unlink(missing_ok=True)
         reads_to_map = filter_ncrna_reads(ncrna_db, reads_to_map, filtered,
-                                          threads=args.threads, fmt=fmt)
+                                          threads=args.threads, fmt=fmt, removed_out=removed)
         all_stats['parameters']['ncrna_db'] = ncrna_db
 
     # Run alignment
@@ -533,6 +564,9 @@ def run_mapping(args) -> None:
             if not getattr(args, 'keep_sam', False):
                 drop_sam(sam_out, bam_out)
     
+    if ncrna_db:
+        align_removed_reads(removed, index_prefix, outdir, args.prefix, args, fmt)
+
     # Generate report
     generate_mapping_report(all_stats, outdir, args.prefix)
     
