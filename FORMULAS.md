@@ -43,6 +43,26 @@ uncarved precursor gets whatever class the rest of the locus has.
 
 ---
 
+## Several libraries (`classify --samples`)
+
+Loci are called on each group's average. An alignment of library *i* weighs
+
+```
+(1/NH) × M / (n × T_i)
+```
+
+with `T_i` the library's weighted size, `M` the mean `T_i` of its group and `n` the number of
+libraries in the group. Each library contributes the same mass (`M / n`), so RPM profiles are
+averaged, and the read floors apply at the group's mean depth. One library per group reproduces
+the single-library result. Intervals of different groups that overlap are united.
+
+On each catalog locus a library is `absent` when `reads < presence.min_reads` or
+`reads_rpm < presence.min_rpm`; otherwise its class, scored on its own reads, is compared with
+the class of its group's average. In a group average `multimap_frac` is weighted by the factor
+above instead of counting alignment lines one each.
+
+---
+
 ## Per-locus features
 
 ```

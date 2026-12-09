@@ -141,20 +141,13 @@ def _run_params(args):
         params.pop("annotation", None)
     if params.get("ncrna_bam") is None:
         params.pop("ncrna_bam", None)
+    if params.get("samples") is None:
+        params.pop("samples", None)
     return params
 
 
-def run_classify(args):
-    annotation_specs = getattr(args, "annotation", None) or []
-    check_layer_specs(annotation_specs)    # fail on a bad label before any heavy work
-    outdir = args.outdir
-    os.makedirs(outdir, exist_ok=True)
-    config = load_config(args.config)
-    ann_cfg = validate_annotation_config(config.get("annotation")) if annotation_specs else None
-    ncrna_bam = getattr(args, "ncrna_bam", None)
-    if ncrna_bam:
-        check_ncrna_bam(ncrna_bam)
-    ncrna_cfg = validate_ncrna_config(config.get("ncrna")) if ncrna_bam else None
+def extractor_config(config):
+    """Settings the locus caller and the feature extraction read, from the config."""
     ext_cfg = {"dicermin": 18, "dicermax": 35, "strand_cutoff": 0.8}
     ext_cfg.update(config.get("extractor", {}))
     ext_cfg["size_windows"] = class_size_windows(config)
@@ -169,6 +162,36 @@ def run_classify(args):
     ext_cfg["locus_min_span"] = clus.get("locus_min_span")
     ext_cfg["locus_span_exempt_reads"] = clus.get("locus_span_exempt_reads")
     ext_cfg["trim_to_reads"] = parse_trim_to_reads(clus.get("trim_to_reads", False))
+    return ext_cfg
+
+
+def _single_mirna_bed(args):
+    """`--mirna-loci` is repeatable for --samples; one BED is all --sam takes.
+    Turned back into a plain string so run.json stays as it was."""
+    value = getattr(args, "mirna_loci", None)
+    if isinstance(value, list):
+        if len(value) > 1:
+            raise ValueError("--mirna-loci: --sam takes one BED; several are "
+                             "only accepted with --samples")
+        args.mirna_loci = value[0] if value else None
+
+
+def run_classify(args):
+    if getattr(args, "samples", None):
+        from classify_cohort import run_classify_samples
+        return run_classify_samples(args)
+    _single_mirna_bed(args)
+    annotation_specs = getattr(args, "annotation", None) or []
+    check_layer_specs(annotation_specs)    # fail on a bad label before any heavy work
+    outdir = args.outdir
+    os.makedirs(outdir, exist_ok=True)
+    config = load_config(args.config)
+    ann_cfg = validate_annotation_config(config.get("annotation")) if annotation_specs else None
+    ncrna_bam = getattr(args, "ncrna_bam", None)
+    if ncrna_bam:
+        check_ncrna_bam(ncrna_bam)
+    ncrna_cfg = validate_ncrna_config(config.get("ncrna")) if ncrna_bam else None
+    ext_cfg = extractor_config(config)
     threads = getattr(args, "threads", 1) or 1
     pad = resolve_pad(getattr(args, "pad", None), config)
 

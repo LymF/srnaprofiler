@@ -1,6 +1,6 @@
 """Cluster definition via coverage islands (ShortStack-style)."""
 from collections import defaultdict
-from samio import read_alignments
+from samio import read_alignments, weight
 
 
 def call_islands(depth_by_pos, mincov, pad):
@@ -219,7 +219,7 @@ def cluster_regions(sam_path, mincov, pad, strand_min_reads=None,
     by_chrom = defaultdict(list)
     for a in read_alignments(sam_path):
         by_chrom[a.chrom].append(a)
-        w = 1.0 / a.nh
+        w = weight(a)
         for p in range(a.pos, a.pos + len(a.seq)):
             depth[a.chrom][p] += w
     regions = []

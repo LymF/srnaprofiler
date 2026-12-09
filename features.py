@@ -3,7 +3,8 @@ import bisect
 import math
 from collections import Counter, defaultdict
 from records import ClusterRecord
-from samio import read_alignments, read_region, reference_lengths, base_null
+from samio import (read_alignments, read_region, reference_lengths, base_null,
+                   weight)
 from clustering import (call_islands, merge_compatible, carve_out,
                         profile_from_mass)
 from signals import (offset_spectrum, pingpong_zscore, phase_test,
@@ -60,8 +61,7 @@ def build_record(region, region_alns, lib_size, config, locus_seq=None):
     r = ClusterRecord(chrom=chrom, start=start, end=end, name=f"{chrom}:{start}-{end}")
 
     local = region_alns
-    raw_n = len(local)
-    if raw_n == 0:
+    if not local:
         r.read_span = 0
         return r
     # Span the reads cover, not the padded window: proTRAC's minimum cluster size
@@ -78,10 +78,14 @@ def build_record(region, region_alns, lib_size, config, locus_seq=None):
     total_bases = 0.0
     n_1u = n_10a = n_5a = 0.0
     multimap = 0
+    lines = 0
     unique_w = 0.0
 
     for a in local:
-        w = 1.0 / a.nh
+        w = weight(a)
+        # Alignment lines this entry stands for (collapsed duplicates).
+        n_lines = getattr(a, "scale", 1)
+        lines += n_lines
         oriented = a.seq if a.strand == "+" else revcomp(a.seq)
         L = len(oriented)
         strand_count[a.strand] += w
@@ -102,7 +106,7 @@ def build_record(region, region_alns, lib_size, config, locus_seq=None):
         if L >= 10 and oriented[9] == "A":
             n_10a += w
         if a.nh > 1:
-            multimap += 1
+            multimap += n_lines
         else:
             unique_w += w
 
@@ -149,7 +153,7 @@ def build_record(region, region_alns, lib_size, config, locus_seq=None):
     r.e_fractop_bid = effect_strength(min(r.frac_top, 1 - r.frac_top) * n, n, 0.10)
     r.gc = round(gc_bases / total_bases, 4) if total_bases else 0.0
     # multimap_frac is a RAW diagnostic: fraction of alignment lines with NH>1.
-    r.multimap_frac = round(multimap / raw_n, 4)
+    r.multimap_frac = round(multimap / lines, 4)
     # unique_frac is on the 1/NH scale of `reads`: how much of the locus's mass is
     # evidence of its own, rather than borrowed from repeated copies elsewhere.
     r.unique_frac = round(unique_w / r.reads, 4) if r.reads else 0.0
@@ -160,7 +164,7 @@ def build_record(region, region_alns, lib_size, config, locus_seq=None):
     minus5 = Counter()
     phase_positions = []
     for a in local:
-        w = 1.0 / a.nh
+        w = weight(a)
         L = len(a.seq)
         if a.strand == "+":
             five = a.pos
@@ -256,10 +260,18 @@ def chromosome_depth(alns):
     alignment lines here would make it looser by the average multiplicity.
     """
     depth = defaultdict(float)
+    scaled = False
     for a in alns:
-        w = 1.0 / a.nh
+        w = weight(a)
+        scaled = scaled or getattr(a, "scale", 1.0) != 1.0
         for p in range(a.pos, a.pos + len(a.seq)):
             depth[p] += w
+    if scaled:
+        # Collapsed or averaged reads add up in a different order than the
+        # reads one by one; rounding keeps float noise off the mincov threshold.
+        # Unscaled input is left as it was, so single-library runs do not move.
+        for p in depth:
+            depth[p] = round(depth[p], 9)
     return depth
 
 
@@ -282,7 +294,7 @@ def island_profiles(islands, alns, min_reads=0, size_windows=None,
         j = bisect.bisect_right(starts, a.pos) - 1
         if j < 0 or a.pos >= islands[j][1]:
             continue
-        w = 1.0 / a.nh
+        w = weight(a)
         sizes[j][len(a.seq)] += w
         total[j] += w
         if a.strand == "+":
@@ -316,17 +328,13 @@ def density_pvalue(reads, chrom_reads, chrom_len, locus_len):
     return float(gammainc(reads, chrom_reads / chrom_len * locus_len))
 
 
-def process_chromosome(bam_path, chrom, mincov, pad, lib_size, config,
-                       xm_as_nh=False, chrom_len=0, carve=(), genome_path=None):
-    """Cluster and extract features for a single chromosome of an indexed BAM.
-
-    Reads only this chromosome's alignments into memory (via fetch), builds its
-    coverage islands, assigns reads by span, and returns one ClusterRecord per
-    island. This is the unit of parallelism (chromosomes are independent).
+def call_regions(alns, chrom, mincov, pad, config, chrom_len=0, carve=()):
+    """Locus calling on one chromosome's alignments: islands, merge, carve,
+    trim and floor. Returns (regions, buckets, fragments); buckets hold the
+    reads assigned to each region by span.
     """
-    alns = list(read_region(bam_path, chrom, xm_as_nh=xm_as_nh))
     if not alns:
-        return [], []
+        return [], [], []
     depth = chromosome_depth(alns)
     islands = call_islands(depth, mincov, 0)
     profiles = island_profiles(islands, alns,
@@ -341,18 +349,23 @@ def process_chromosome(bam_path, chrom, mincov, pad, lib_size, config,
     # Known miRNA loci become loci of their own instead of being swallowed.
     regions = [(chrom, s, e) for (s, e) in carve_out(merged, carve)]
     if not regions:
-        return [], []
+        return [], [], []
     buckets = _assign_reads(regions, alns)
-    regions, buckets, fragments = _trim_and_floor(
+    return _trim_and_floor(
         regions, buckets, carve,
         trim=parse_trim_to_reads(config.get("trim_to_reads", False)),
         min_reads=config.get("locus_min_reads"),
         min_span=config.get("locus_min_span"),
         span_exempt_reads=config.get("locus_span_exempt_reads"))
-    if not regions:
-        return [], fragments
+
+
+def measure_regions(regions, buckets, lib_size, config, chrom_mass, chrom_len=0,
+                    genome_path=None):
+    """One ClusterRecord per region from its assigned reads, with the density
+    p-value against `chrom_mass` (the 1/NH mass of the whole chromosome).
+    """
     seqs = [None] * len(regions)
-    if genome_path:
+    if genome_path and regions:
         import pysam
         with pysam.FastaFile(genome_path) as fa:
             for i, (c, s, e) in enumerate(regions):
@@ -362,13 +375,33 @@ def process_chromosome(bam_path, chrom, mincov, pad, lib_size, config,
                     pass
     records = [build_record(regions[i], buckets[i], lib_size, config,
                             locus_seq=seqs[i]) for i in range(len(regions))]
-    # Background density of this chromosome, for the piRNA-cluster criterion.
-    chrom_mass = sum(1.0 / a.nh for a in alns)
     # lambda uses the locus length (end - start): the reads assigned to it are
     # those inside that window, so the expectation is for the same window.
     for r in records:
         r.density_pvalue = density_pvalue(r.reads, chrom_mass, chrom_len,
                                           r.end - r.start)
+    return records
+
+
+def process_chromosome(bam_path, chrom, mincov, pad, lib_size, config,
+                       xm_as_nh=False, chrom_len=0, carve=(), genome_path=None):
+    """Cluster and extract features for a single chromosome of an indexed BAM.
+
+    Reads only this chromosome's alignments into memory (via fetch), builds its
+    coverage islands, assigns reads by span, and returns one ClusterRecord per
+    island. This is the unit of parallelism (chromosomes are independent).
+    """
+    alns = list(read_region(bam_path, chrom, xm_as_nh=xm_as_nh))
+    if not alns:
+        return [], []
+    regions, buckets, fragments = call_regions(alns, chrom, mincov, pad, config,
+                                               chrom_len, carve)
+    if not regions:
+        return [], fragments
+    # Background density of this chromosome, for the piRNA-cluster criterion.
+    chrom_mass = sum(weight(a) for a in alns)
+    records = measure_regions(regions, buckets, lib_size, config, chrom_mass,
+                              chrom_len, genome_path)
     return records, fragments
 
 
@@ -413,7 +446,9 @@ def _trim_and_floor(regions, buckets, carve, trim=False, min_reads=None,
                 s, e = max(s, lo), min(e, hi)
         else:
             span = 0
-        mass = sum(1.0 / a.nh for a in bucket)
+        mass = sum(weight(a) for a in bucket)
+        if any(getattr(a, "scale", 1.0) != 1.0 for a in bucket):
+            mass = round(mass, 9)   # as in chromosome_depth: noise off the floor
         why = []
         if min_reads is not None and mass < min_reads:
             why.append("min_reads")

@@ -337,6 +337,71 @@ just leave that part out. `--no-library-qc` skips the extra BAM pass and the who
 
 ---
 
+## Several libraries
+
+`classify --samples` calls one locus catalog from several libraries of the same species and
+measures every library on it. Map each library first (`mapping` runs one at a time), then list
+them in a tab-separated sheet:
+
+```
+sample	bam	group
+c1	map/c1.bam	control
+c2	map/c2.bam	control
+t1	map/t1.bam	infected
+```
+
+```
+srnaprofiler classify --samples samples.tsv -g genome.fa -p study -o out/
+```
+
+`sample` and `bam` are required. `group` is optional (default: one group, `all`); `ncrna_bam`
+and `mirna_bed` are optional, per library. Relative paths are read from the sheet's folder. All
+BAMs must be mapped to the same genome. `--norm` and `--ncrna-bam` do not apply.
+
+**Give the groups.** Loci are called on the *average* of each group, every library weighing the
+same, and the intervals of all groups are then united. A locus found in only one group is kept.
+Inside a group, a locus present in only one of *n* libraries weighs 1/*n* and can fall below the
+floor, so with no `group` column a condition-specific locus can be lost. Replicates reduce noise
+but do not bring in a locus that is below the floor in the average.
+
+| file | content |
+|---|---|
+| `.catalog.tsv`, `.catalog.gff3` | one row per locus: class, class per group (`NA` where a group neither detects nor calls it), libraries detected, confirmed and discordant |
+| `.groups.tsv` | the `clusters.tsv` measures on each group's average |
+| `.libraries.tsv` | the same on each library alone, with its `state` |
+| `.counts.tsv` | locus × library, 1/NH-weighted reads **rounded** to integers |
+| `.fragments.tsv` | regions below the locus floor, per group |
+| `.run.json` | parameters, libraries, sizes |
+
+The catalog class is `variable` when the groups that detect the locus disagree. `merged_from` is
+the number of group intervals united into the locus; more than the number of groups means
+neighbouring calls may have been chained.
+
+State of a library on a locus, compared with the class of its own group:
+
+| state | meaning |
+|---|---|
+| `absent` | under `presence.min_reads` (10) or `presence.min_rpm` (1.0). May be depth alone |
+| `confirmed` | detected, and the library alone gets the same class |
+| `discordant` | detected, a different class without a review flag |
+| `unevaluable` | detected, but `ambiguous` or a different class under review: not evidence against |
+| `detected` | miRNA, whose class comes from the BED and cannot be confirmed |
+
+How to read them:
+
+- The two presence values are defaults **not calibrated on data**. Above 10 million reads the
+  RPM limit is the stricter one, so presence needs more reads in deeper libraries.
+- A library is part of the average it is compared with, which favours `confirmed`. In a group of
+  **one** library the comparison is with itself, so `confirmed` there says nothing about
+  reproducibility.
+- A group average holds more distinct sequences than one library, so its composition and strand
+  tests have more power.
+- The counts are rounded fractional sums. Loci made mostly of multimapping reads are the most
+  affected; keep that in mind in differential analysis.
+- Statistics between conditions are not computed. There is no multi-library HTML report yet.
+
+---
+
 ## Structural RNA fraction (optional)
 
 `mapping --ncrna-db` drops the reads matching structural RNA before the loci are called. It also

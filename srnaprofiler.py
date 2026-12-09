@@ -459,7 +459,12 @@ themselves are defined there. Every module takes --help.
     cl = subparsers.add_parser("classify", help="Call loci and classify them by signature")
     cl.add_argument("-p", "--prefix", required=True)
     cl.add_argument("-o", "--outdir", required=True)
-    cl.add_argument("--sam", required=True, help="SAM/BAM mapped to the whole genome")
+    cl_in = cl.add_mutually_exclusive_group(required=True)
+    cl_in.add_argument("--sam", help="SAM/BAM mapped to the whole genome")
+    cl_in.add_argument("--samples", default=None,
+                       help="Sample sheet (TSV: sample, bam, optional group, "
+                            "ncrna_bam, mirna_bed) for several libraries of one "
+                            "species: one locus catalog, every library measured on it")
     cl.add_argument("-g", "--genome",
                     help="Genome FASTA (indexed, .fai). Used as the null for the "
                          "5' base scores: a random cut in a locus yields a 5'U as "
@@ -475,14 +480,16 @@ themselves are defined there. Every module takes --help.
                          "With clustering.trim_to_reads on, the reported locus "
                          "bounds come from the reads, not the padding (default: "
                          "from the config; 500 in both shipped configs)")
-    cl.add_argument("--mirna-loci", dest="mirna_loci", help="High-confidence miRNA BED")
+    cl.add_argument("--mirna-loci", dest="mirna_loci", action="append", default=None,
+                    help="High-confidence miRNA BED (one with --sam; repeatable "
+                         "with --samples, where all BEDs are united)")
     cl.add_argument("--organelle-contigs", dest="organelle_contigs",
                     help="Comma-separated contigs to leave out, e.g. chloroplast "
                          "and mitochondrion (NC_000932.1,NC_037304.1 in TAIR10.1)")
     cl.add_argument("--config", default="rules.yaml",
                     help="Scoring config (default: %(default)s, calibrated for "
                          "arthropods). Use rules.plant.yaml for plants.")
-    cl.add_argument("--norm", type=int, help="Library size for RPM")
+    cl.add_argument("--norm", type=int, help="Library size for RPM (--sam only)")
     cl.add_argument("--threads", type=int, default=4,
                     help="Threads for BAM sorting and per-chromosome processing (default: %(default)s)")
     cl.add_argument("--ncrna-bam", dest="ncrna_bam", default=None,

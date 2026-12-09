@@ -167,3 +167,10 @@ annotation:
 ncrna:
   max_fraction: 0.5
   nudge: 0.05
+
+# classify --samples: a library counts a locus as present (detected) with at least
+# min_reads reads AND min_rpm RPM, both on the 1/NH-weighted scale. Not calibrated
+# on data; to be set from replicate agreement on real runs.
+presence:
+  min_reads: 10
+  min_rpm: 1.0

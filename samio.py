@@ -3,7 +3,18 @@ import os
 from collections import namedtuple
 import pysam
 
-Aln = namedtuple("Aln", ["chrom", "pos", "strand", "seq", "nh"])
+# `scale`: how many alignment lines this one stands for (identical lines
+# collapsed, or a library's share in a group average). 1.0 for a plain read.
+Aln = namedtuple("Aln", ["chrom", "pos", "strand", "seq", "nh", "scale"],
+                 defaults=(1.0,))
+
+
+def weight(a):
+    """Mass of one alignment on the 1/NH scale, times what it stands for.
+
+    `getattr`: some callers build their own 5-field tuples with no scale.
+    """
+    return getattr(a, "scale", 1.0) / a.nh
 
 
 def _keep(rec):
