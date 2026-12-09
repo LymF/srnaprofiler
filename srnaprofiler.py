@@ -53,6 +53,15 @@ def print_header():
     print(header)
 
 
+class _StoreGiven(argparse.Action):
+    """Store the value and note that the user gave it (`<dest>_given`): report --catalog has
+    its own defaults for options whose single-library defaults stay as they are."""
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        setattr(namespace, self.dest, values)
+        setattr(namespace, self.dest + "_given", True)
+
+
 def _positive_int(v):
     try:
         n = int(v)
@@ -507,17 +516,27 @@ themselves are defined there. Every module takes --help.
 
     from report_cli import run_report
     rp = subparsers.add_parser("report",
-        help="Self-contained HTML report from a classify .clusters.tsv + BAM")
-    rp.add_argument("--clusters", required=True,
-                    help="classify .clusters.tsv (e.g. run.clusters.tsv)")
-    rp.add_argument("--bam", required=True,
-                    help="Sorted+indexed BAM used by classify")
+        help="Self-contained HTML report from a classify .clusters.tsv + BAM, or from "
+             "a classify --samples catalog")
+    rp_in = rp.add_mutually_exclusive_group(required=True)
+    rp_in.add_argument("--clusters",
+                       help="classify .clusters.tsv (e.g. run.clusters.tsv)")
+    rp_in.add_argument("--catalog", default=None,
+                       help="classify --samples <prefix>.catalog.tsv: one report with every "
+                            "library (reads the .groups.tsv, .libraries.tsv, .counts.tsv and "
+                            ".run.json beside it, and each library's BAM)")
+    rp.add_argument("--bam",
+                    help="Sorted+indexed BAM used by classify (with --clusters; required there)")
     rp.add_argument("-o", "--outdir", required=True)
     rp.add_argument("-p", "--prefix", default="report")
     rp.add_argument("--min-reads", dest="min_reads", type=float, default=300,
-                    help="Hide clusters below this read count (default: %(default)s)")
+                    action=_StoreGiven,
+                    help="Hide clusters below this read count (default: %(default)s; with "
+                         "--catalog 0, on the largest group-average read count)")
     rp.add_argument("--max-detail", dest="max_detail", type=int, default=3000,
-                    help="Clusters that get figures and detail (default: %(default)s)")
+                    action=_StoreGiven,
+                    help="Clusters that get figures and detail (default: %(default)s; with "
+                         "--catalog 3000)")
     rp.add_argument("--threads", type=_positive_int, default=1,
                     help="Worker processes for the figure data (default: %(default)s). "
                          "Pays off only for large inputs and on Linux (fork); "
@@ -528,6 +547,11 @@ themselves are defined there. Every module takes --help.
                     help="`mirna` .mirna.tsv: draws the miRNA hairpin figure on the page of each "
                          "miRNA cluster it matches (default: <prefix>.mirna.tsv beside --clusters, "
                          "if present)")
+    rp.add_argument("--mirna-dir", dest="mirna_dir", default=None,
+                    help="With --catalog: folder holding each library's miRNA run "
+                         "(DIR/<sample>/<sample>.mirna.tsv or DIR/<sample>.mirna.tsv). Default: "
+                         "the <sample>.mirna.tsv beside each mirna_bed of the sample sheet "
+                         "recorded in <prefix>.run.json")
     rp.add_argument("--fastp", default=None,
                     help="fastp .json for the trimming numbers in the library quality strip "
                          "(default: <prefix>.fastp.json beside --clusters, if present)")

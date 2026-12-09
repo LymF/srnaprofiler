@@ -1,0 +1,2600 @@
+{
+ "default": {
+  "counts": {
+   "other": 1,
+   "piRNA": 1,
+   "siRNA": 1
+  },
+  "details": {
+   "0": {
+    "ck": [
+     "piRNA",
+     [
+      1,
+      "26 nt"
+     ],
+     [
+      2,
+      "80% start with U / z = 3.0"
+     ],
+     [
+      1,
+      "100 bp"
+     ],
+     [
+      1,
+      "n/a"
+     ]
+    ],
+    "ctx": [
+     100,
+     null
+    ],
+    "rpm": 50,
+    "seq": "UGA",
+    "sig": {
+     "cv": {
+      "+": [
+       2.0,
+       [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+       ]
+      ],
+      "-": [
+       0,
+       []
+      ],
+      "b": 1,
+      "s": 100
+     },
+     "dom": 26,
+     "en": {
+      "+": [
+       1.0,
+       [
+        99,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        99
+       ]
+      ],
+      "-": [
+       0,
+       []
+      ],
+      "b": 1
+     },
+     "lg": {
+      "+": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "-": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     },
+     "n": 2,
+     "nb": 100,
+     "nd": 0,
+     "ph": {
+      "+": [
+       1.0,
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        99
+       ]
+      ],
+      "-": [
+       0,
+       []
+      ]
+     },
+     "pp": [
+      0,
+      []
+     ],
+     "sq": [
+      [
+       "AAAAAAAAAAAAAAAAAAAA",
+       20,
+       "+",
+       2,
+       "A"
+      ]
+     ],
+     "sz": {
+      "A": [
+       [
+        0,
+        0,
+        999
+       ],
+       []
+      ],
+      "C": [
+       [],
+       []
+      ],
+      "G": [
+       [],
+       []
+      ],
+      "U": [
+       [],
+       []
+      ],
+      "lo": 18,
+      "max": 2.0
+     }
+    },
+    "strip": [
+     [
+      "size",
+      "2",
+      26
+     ],
+     [
+      "1u",
+      "3",
+      0.8
+     ],
+     [
+      "10a",
+      "2",
+      0.5
+     ],
+     [
+      "strand",
+      "3",
+      0.5
+     ],
+     [
+      "pingpong",
+      "3",
+      3
+     ],
+     [
+      "phasing",
+      "3",
+      0.5
+     ],
+     [
+      "multimap",
+      "4",
+      0.1
+     ]
+    ],
+    "v": "verdict.piRNA"
+   },
+   "1": {
+    "ck": [
+     "siRNA",
+     [
+      1,
+      "21 nt"
+     ],
+     [
+      2,
+      "50% on the minority strand"
+     ]
+    ],
+    "ctx": [
+     50,
+     null
+    ],
+    "rpm": 5,
+    "seq": "UGA",
+    "sig": {
+     "cv": {
+      "+": [
+       1.0,
+       [
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99
+       ]
+      ],
+      "-": [
+       0,
+       []
+      ],
+      "b": 1,
+      "s": 300
+     },
+     "dom": 21,
+     "en": {
+      "+": [
+       1.0,
+       [
+        99
+       ]
+      ],
+      "-": [
+       0,
+       []
+      ],
+      "b": 1
+     },
+     "lg": {
+      "+": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "-": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     },
+     "n": 1,
+     "nb": 100,
+     "nd": 0,
+     "ph": {
+      "+": [
+       0,
+       []
+      ],
+      "-": [
+       0,
+       []
+      ]
+     },
+     "pp": [
+      0,
+      []
+     ],
+     "sq": [
+      [
+       "AAAAAAAAAAAAAAAAAAAA",
+       20,
+       "+",
+       1,
+       "A"
+      ]
+     ],
+     "sz": {
+      "A": [
+       [
+        0,
+        0,
+        999
+       ],
+       []
+      ],
+      "C": [
+       [],
+       []
+      ],
+      "G": [
+       [],
+       []
+      ],
+      "U": [
+       [],
+       []
+      ],
+      "lo": 18,
+      "max": 1.0
+     }
+    },
+    "strip": [
+     [
+      "size",
+      "2",
+      21
+     ],
+     [
+      "1u",
+      "3",
+      0.3
+     ],
+     [
+      "10a",
+      "0",
+      0.2
+     ],
+     [
+      "strand",
+      "3",
+      0.5
+     ],
+     [
+      "pingpong",
+      "3",
+      0
+     ],
+     [
+      "phasing",
+      "3",
+      0.5
+     ],
+     [
+      "multimap",
+      "4",
+      0.1
+     ]
+    ],
+    "v": "verdict.siRNA"
+   },
+   "2": {
+    "ctx": [
+     0,
+     null
+    ],
+    "rpm": 0.5,
+    "seq": "UGA",
+    "sig": {
+     "none": 1
+    },
+    "strip": [
+     [
+      "size",
+      "2",
+      22
+     ],
+     [
+      "1u",
+      "3",
+      0.3
+     ],
+     [
+      "10a",
+      "0",
+      0.2
+     ],
+     [
+      "strand",
+      "3",
+      0.5
+     ],
+     [
+      "pingpong",
+      "3",
+      0
+     ],
+     [
+      "phasing",
+      "3",
+      0.5
+     ],
+     [
+      "multimap",
+      "4",
+      0.1
+     ]
+    ],
+    "v": "verdict.other"
+   }
+  },
+  "library": {
+   "cluster_reads": 555,
+   "fragment_reads": null,
+   "fragments": null,
+   "library_reads": 10000000,
+   "qc": {
+    "c": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     3.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "fl": [
+     [
+      "share",
+      1.0,
+      1
+     ],
+     [
+      "dominant",
+      20,
+      1
+     ],
+     [
+      "short",
+      0.0,
+      1
+     ]
+    ],
+    "u": 0
+   },
+   "unique_share": 0.9
+  },
+  "meta": {
+   "capped": false,
+   "cl": {
+    "piRNA": [
+     [
+      "check.size.title",
+      "Dominant size of 24 to 31 nt"
+     ],
+     [
+      "check.1u_pingpong.title",
+      "Either 5' U above chance or the 10 nt overlap above the other overlaps (95% confidence)"
+     ],
+     [
+      "check.length.title",
+      "Reads span at least 1000 bp"
+     ],
+     [
+      "check.density.title",
+      "Reads denser than chance (p of 0.01 or less)"
+     ]
+    ],
+    "siRNA": [
+     [
+      "check.size.title",
+      "Dominant size of 20 to 22 nt"
+     ],
+     [
+      "check.strand.title",
+      "Minority strand above 10% of the reads (95% confidence)"
+     ]
+    ]
+   },
+   "conf_k": 2,
+   "conf_min": 0.5,
+   "defining": {
+    "piRNA": [
+     "1u",
+     "pingpong",
+     "size"
+    ],
+    "siRNA": [
+     "size",
+     "strand"
+    ]
+   },
+   "dot_legend": "Evidence dots, in order: Size, Starts with U, A at position 10, Ping-pong, Phasing.",
+   "dot_names": [
+    "Size",
+    "Starts with U",
+    "A at position 10",
+    "Ping-pong",
+    "Phasing"
+   ],
+   "floor": 0,
+   "github": "https://github.com/LymF/srnaprofiler",
+   "install": [
+    "conda env create -f environment.yml",
+    "conda activate srnaprofiler"
+   ],
+   "kingdom": "animal",
+   "kt": {
+    "pp_title": "Ping-pong overlap",
+    "sizes": "each cluster is counted once, at its most common read length, coloured by class. About 20 to 22 nt suggests siRNA or miRNA; about 24 to 31 nt suggests piRNA."
+   },
+   "n_detail": 3,
+   "n_hidden": 0,
+   "n_total": 3,
+   "reads_shown": 555,
+   "summary": "3 clusters passed the depth filter (at least 0 reads); the most common class is piRNA (1).",
+   "tagline": "Small RNA loci discovery and classification from sequencing data",
+   "title": "srnaprofiler report"
+  },
+  "rows": [
+   {
+    "c": "piRNA",
+    "d": 1,
+    "e": 200,
+    "f": 0.9,
+    "h": "c1",
+    "n": "cl1",
+    "r": 500,
+    "s": 100,
+    "v": "23233",
+    "z": 26
+   },
+   {
+    "c": "siRNA",
+    "d": 1,
+    "e": 400,
+    "f": 0.6,
+    "h": "c2",
+    "n": "cl2",
+    "r": 50,
+    "s": 300,
+    "v": "23033",
+    "z": 21
+   },
+   {
+    "c": "other",
+    "d": 1,
+    "e": 90,
+    "f": 0.2,
+    "h": "chr1",
+    "n": "cl3",
+    "r": 5,
+    "s": 10,
+    "v": "23033",
+    "z": 22
+   }
+  ],
+  "strings": {
+   "amb.crit.density": "the reads are not denser than expected by chance",
+   "amb.crit.length": "the reads span less than the minimum cluster length",
+   "amb.criterion": "it looks most like {cls}, but it fails the {cls} cluster criterion: {list}.",
+   "amb.generic": "it did not meet the requirements of any class.",
+   "amb.nosize": "no dominant read size could be called, so no class could be tested.",
+   "amb.size": "the dominant read size ({z} nt) fits no class's size window; the closest class is {cls}.",
+   "check.10a.title": "A at position 10",
+   "check.1u.title": "Starts with U",
+   "check.1u_pingpong.title": "Starts with U or ping-pong",
+   "check.5a.title": "Starts with A",
+   "check.context": "not needed for this class",
+   "check.density.title": "Read density",
+   "check.length.title": "Cluster length",
+   "check.multimap.title": "Multimapping",
+   "check.phasing.title": "Regular phasing",
+   "check.pingpong.title": "Ping-pong pairing",
+   "check.size.title": "Size consistency",
+   "check.strand.title": "Strand balance",
+   "ck.mirna": "The class comes from the miRDeep2 hairpin search, so no read-signature checks apply.",
+   "ck.note": "Evidence checks have no cutoff of their own: the classifier weighs them in a score, and a row is met here when its effect is above chance. The size window and cluster criteria are hard limits.",
+   "ck.obs.1u": "{pct}% start with U",
+   "ck.obs.5a": "{pct}% start with A",
+   "ck.obs.density": "p = {p}",
+   "ck.obs.nosize": "no size call",
+   "ck.obs.phasing": "p = {p}, {n} cycles",
+   "ck.obs.pingpong": "z = {z}",
+   "ck.obs.size": "{z} nt",
+   "ck.obs.span": "{n} bp",
+   "ck.obs.strand": "{pct}% on the minority strand",
+   "ck.obs.strength": ", strength {e}",
+   "ck.st.0": "Not met",
+   "ck.st.1": "Met",
+   "ck.st.2": "Not available",
+   "ck.st.3": "Not tested",
+   "ck.th.check": "Check",
+   "ck.th.observed": "Observed",
+   "ck.th.rule": "Rule",
+   "ck.th.status": "Result",
+   "ck.thr.1u": "Share of 5' U above chance (95% confidence)",
+   "ck.thr.1u_pingpong": "Either 5' U above chance or the 10 nt overlap above the other overlaps (95% confidence)",
+   "ck.thr.5a": "Share of 5' A above chance (95% confidence)",
+   "ck.thr.density": "Reads denser than chance (p of {p} or less)",
+   "ck.thr.length": "Reads span at least {n} bp",
+   "ck.thr.phasing": "Cycles in register above chance (95% confidence)",
+   "ck.thr.phasing_p": "Phasing test p of {p} or less, and cycles in register above chance (95% confidence)",
+   "ck.thr.pingpong": "10 nt overlap above the other overlaps (95% confidence)",
+   "ck.thr.size": "Dominant size of {lo} to {hi} nt",
+   "ck.thr.size1": "Dominant size of {lo} nt",
+   "ck.thr.strand": "Minority strand above 10% of the reads (95% confidence)",
+   "ck.title": "Why {cls}",
+   "ck.title.amb": "Why this is unresolved: checks for the nearest class, {cls}",
+   "lq.band": "20 to 25 nt",
+   "lq.band.label": "20 to 25 nt: {pct}",
+   "lq.dominant.0": "Check: outside 18 to 35 nt, the sizes the classifier keeps",
+   "lq.dominant.1": "OK: within 18 to 35 nt, the sizes the classifier keeps",
+   "lq.dominant.label": "Dominant read length",
+   "lq.mapped": "Mapped reads counted",
+   "lq.mapped.sub": "weighted by 1/NH",
+   "lq.share.0": "Check: under 25% of the reads",
+   "lq.share.1": "OK: at least 25% of the reads",
+   "lq.share.label": "Reads of 20 to 25 nt",
+   "lq.short.0": "Check: more than 25% of the reads",
+   "lq.short.1": "OK: 25% of the reads or fewer",
+   "lq.short.label": "Reads shorter than 18 nt",
+   "lq.tr.adapter": "Reads with an adapter trimmed",
+   "lq.tr.adapter.sub": "{pct} of the reads before trimming",
+   "lq.tr.after": "Reads after trimming",
+   "lq.tr.after.sub": "{pct} kept",
+   "lq.tr.before": "Reads before trimming",
+   "lq.unmapped": "Unmapped records",
+   "lq.unmapped.sub": "in the BAM, not in the figure",
+   "mi.anti": "Not shown: {anti} reads on the opposite strand and {ovh} reads that run past the precursor ends.",
+   "mi.axis.cov": "Reads per base",
+   "mi.crit.len": "Precursor length",
+   "mi.crit.mm": "Mismatches in the duplex",
+   "mi.crit.note": "Three criteria of Axtell and Meyers 2018 that the table can answer, shown for every kingdom. They are not used to call the class.",
+   "mi.crit.prec": "Precision",
+   "mi.crit.title": "Plant criteria, shown for reference",
+   "mi.d2.base": "Base {pos}: {base}",
+   "mi.d2.mfe": "MFE {mfe} kcal/mol",
+   "mi.d2.note": "Secondary structure drawn from the RNAfold dot-bracket with the ViennaRNA layout. Every 10th base is numbered; letters are drawn only when there is room, and each base shows its position and letter on hover.",
+   "mi.d2.pair": "paired with {pos}",
+   "mi.kind.other": "other",
+   "mi.lg.mismatch": "Mismatch to the precursor (upper case)",
+   "mi.more": "{n} more sequences ({reads} reads) are not drawn; the table view lists the drawn ones.",
+   "mi.noreads": "No reads of the precursor strand fall fully inside the precursor in the BAM.",
+   "mi.noseq": "The miRNA table has no precursor sequence for this locus (miRScore did not score it), so the hairpin cannot be drawn. The numbers are below.",
+   "mi.nostrand": "The strand of this precursor is not known (the miRDeep2 table gave '.'), so its reads are not shown.",
+   "mi.nostruct.f": "Structure not available: RNAfold could not fold this sequence.",
+   "mi.nostruct.m": "Structure not available: RNAfold not installed.",
+   "mi.nowin": "The precursor could not be placed on the genome from its coordinates, so its reads are not shown.",
+   "mi.num.bulges": "Bulges",
+   "mi.num.locus_len": "Hairpin locus length",
+   "mi.num.mature_reads": "Mature reads",
+   "mi.num.mirbase_hit": "miRBase hit",
+   "mi.num.mirbase_same_seed": "miRBase hit with the same seed",
+   "mi.num.mirdeep_prob": "miRDeep2 probability",
+   "mi.num.mirdeep_score": "miRDeep2 score",
+   "mi.num.mismatches": "Mismatches in the duplex",
+   "mi.num.note": "From the miRNA table of the same run.",
+   "mi.num.precision": "Precision",
+   "mi.num.precursor_len": "Precursor length (with flanks)",
+   "mi.num.randfold": "Randfold p-value",
+   "mi.num.result": "miRScore result",
+   "mi.num.rfam_alert": "Rfam alert",
+   "mi.num.star_reads": "Star reads",
+   "mi.num.title": "miRNA numbers",
+   "mi.obs.nt": "{n} nt",
+   "mi.obs.pct": "{p}%",
+   "mi.reads.note": "Reads of the precursor strand that lie fully inside the precursor, collapsed by position and sequence and weighted by 1/NH. Lower case matches the precursor, upper case is a mismatch. A read is mature or star when at least half of it overlaps that segment. The sequence includes the flanks given to miRScore, and the depth counts every collapsed read.",
+   "mi.rule.len": "Hairpin locus of {n} nt or less",
+   "mi.rule.mm": "At most {n} mismatches",
+   "mi.rule.prec": "At least {p}% of the reads at the miRNA and its star",
+   "mi.seg.loop": "loop",
+   "mi.seg.mature": "mature",
+   "mi.seg.star": "star",
+   "mi.strand": "Shown 5' to 3' on the {st} strand of {chrom}.",
+   "mi.struct": "Fold by RNAfold, minimum free energy {mfe} kcal/mol.",
+   "mi.th.base": "Base",
+   "mi.th.depth": "Depth",
+   "mi.th.end": "End",
+   "mi.th.fold": "Fold",
+   "mi.th.pair": "Paired with",
+   "mi.th.pos": "Position",
+   "mi.th.reads": "Reads",
+   "mi.th.seg": "Segment",
+   "mi.th.seq": "Sequence",
+   "mi.th.start": "Start",
+   "mi.th.type": "Type",
+   "mi.tip": "The precursor with its mature, loop and star segments, the predicted fold and the reads inside it.",
+   "mi.title": "miRNA hairpin",
+   "status.absent": "absent",
+   "status.high": "high",
+   "status.low": "low",
+   "status.moderate": "moderate",
+   "status.present": "present",
+   "status.unavailable": "not available",
+   "status.weak": "weak",
+   "summary.empty": "No clusters passed the depth filter (at least {floor} reads).",
+   "summary.main": "{n} clusters passed the depth filter (at least {floor} reads); the most common class is {top} ({k}).",
+   "ui.about.gh.sub": "Source code & documentation",
+   "ui.about.gh.title": "GitHub",
+   "ui.about.github": "https://github.com/LymF/srnaprofiler",
+   "ui.about.install": "Install",
+   "ui.about.install.1": "conda env create -f environment.yml",
+   "ui.about.install.2": "conda activate srnaprofiler",
+   "ui.about.name": "sRNAProfiler",
+   "ui.about.tagline": "Small RNA loci discovery and classification from sequencing data",
+   "ui.about.title": "About",
+   "ui.about.version": "Version {v}",
+   "ui.all": "All",
+   "ui.an.all": "All",
+   "ui.an.filter": "Annotation",
+   "ui.an.legend": "Annotation is evidence: it can raise or lower the confidence and flag a locus for review, but it never changes the class. Annotation is incomplete, so no annotation means nothing.",
+   "ui.an.note": "Loci listed in this report, by whether the annotation supports the class call, conflicts with it, or says nothing.",
+   "ui.an.th.class": "Class",
+   "ui.an.th.conflicts": "Conflicts",
+   "ui.an.th.neutral": "Neutral",
+   "ui.an.th.supports": "Supports",
+   "ui.an.title": "Annotation evidence per class",
+   "ui.axis.clusters": "Clusters",
+   "ui.axis.conf": "Confidence within the class",
+   "ui.axis.depth": "Reads per base",
+   "ui.axis.distance": "5'-5' distance (nt)",
+   "ui.axis.ends": "5' ends",
+   "ui.axis.length": "Small RNA length (nt)",
+   "ui.axis.logo": "Position in the read (nt)",
+   "ui.axis.logreads": "Reads per cluster (log scale)",
+   "ui.axis.overlap": "5'-5' overlap (nt)",
+   "ui.axis.pairs": "Weighted pairs",
+   "ui.axis.position": "Position on {chrom}",
+   "ui.axis.reads": "Reads",
+   "ui.axis.share": "Share of reads",
+   "ui.brand": "srnaprofiler",
+   "ui.card.classes": "Classes found",
+   "ui.card.sizes": "Dominant read size (nt)",
+   "ui.conf.amb": "n/a (nearest class: {cls})",
+   "ui.conf.amb.none": "n/a",
+   "ui.ctx.conf": "Confidence rank",
+   "ui.ctx.conf.na": "No rank within the class",
+   "ui.ctx.pct": "percentile {pct}",
+   "ui.ctx.reads": "Reads rank",
+   "ui.ctx.sub": "{lb}: {v}",
+   "ui.ctx.top": "top {pct}%",
+   "ui.detail.back": "Back to the list",
+   "ui.detail.conf": "Evidence for this class against the others ({k} classes compared); {min} means no preference. Not a probability.",
+   "ui.detail.conf.amb": "Not shown: the stored value belongs to the nearest class, which was not assigned.",
+   "ui.detail.conf.mirna": "Set to 1 for miRNAs: the class comes from the miRDeep2 hairpin search.",
+   "ui.detail.conf.plant": "Evidence for this class against the others. Up to {k} classes compete; a class that fails its phasing test drops out, so the no-preference value is 1 divided by the classes left (as low as {min} when all {k} compete). Not a probability.",
+   "ui.detail.conflabel": "confidence {v}",
+   "ui.detail.size": " \u00b7 dominant size {z}\u00a0nt",
+   "ui.detail.sub": "{where} \u00b7 {reads} reads",
+   "ui.donut.empty": "No clusters to draw.",
+   "ui.dot.10a": "A at position 10",
+   "ui.dot.1u": "Starts with U",
+   "ui.dot.5a": "Starts with A",
+   "ui.dot.phasing": "Phasing",
+   "ui.dot.pingpong": "Ping-pong",
+   "ui.dot.size": "Size",
+   "ui.dot.strand": "Both strands",
+   "ui.dots.legend": "Evidence dots, in order: {list}.",
+   "ui.fig.bin": "Bins of {b}\u00a0nt",
+   "ui.fig.chart": "Figure",
+   "ui.fig.cov": "Coverage along the cluster",
+   "ui.fig.cov.help": "Mean reads per base in each bin, not weighted by multimapping.",
+   "ui.fig.ctx": "Library context",
+   "ui.fig.ctx.tip": "Among the clusters in this report.",
+   "ui.fig.ends": "5' ends along the cluster",
+   "ui.fig.ends.tip": "Read 5' ends in each bin, weighted by 1/NH.",
+   "ui.fig.err": "This region could not be read from the BAM (see the warning in the log), so there is nothing to draw.",
+   "ui.fig.exact": "Exact counts.",
+   "ui.fig.logo": "Base logo, {z}\u00a0nt reads",
+   "ui.fig.logo.tip": "Share of each base at each position, reads of the dominant size.",
+   "ui.fig.lq": "Read length, whole library",
+   "ui.fig.lq.tip": "Mapped reads of 16 to 40 nt, weighted by 1/NH, with one bin each for shorter and longer reads.",
+   "ui.fig.mirror": "Sense (+) up, antisense (\u2212) down",
+   "ui.fig.n": "n\u00a0=\u00a0{n} reads",
+   "ui.fig.na": "Figures are not available for this cluster.",
+   "ui.fig.nclusters": "n\u00a0=\u00a0{n} clusters",
+   "ui.fig.nodata": "Nothing to draw on this strand",
+   "ui.fig.nopairs": "No pairs between the strands",
+   "ui.fig.noreads": "No reads were found in this region of the BAM, so there is nothing to draw.",
+   "ui.fig.noseqs": "No sequences were recorded for this cluster.",
+   "ui.fig.nostrand": "No reads on this strand",
+   "ui.fig.nseq": "top {n}",
+   "ui.fig.others": "Other clusters",
+   "ui.fig.period": "Period {p}\u00a0nt",
+   "ui.fig.phasing": "Phasing",
+   "ui.fig.phasing.tip": "Pairs of 5' ends on the same strand, by distance.",
+   "ui.fig.pp": "Ping-pong overlap",
+   "ui.fig.pp.plant": "Overlap between strands",
+   "ui.fig.pp.tip": "Pairs of reads on opposite strands, by 5'-5' overlap.",
+   "ui.fig.pp10": "10\u00a0nt overlap",
+   "ui.fig.ppother": "Other overlaps",
+   "ui.fig.precision": "Values reproduce the drawn ones within 1% of the panel maximum.",
+   "ui.fig.seqs": "Most abundant sequences",
+   "ui.fig.seqs.tip": "Distinct sequences, reads weighted by 1/NH.",
+   "ui.fig.sizes": "Read size and 5' base",
+   "ui.fig.sizes.tip": "Reads 18 to 35 nt, weighted by 1/NH, stacked by first base.",
+   "ui.fig.svg": "Download SVG",
+   "ui.fig.table": "Table",
+   "ui.floor.aria": "Minimum reads",
+   "ui.floor.label": "Minimum reads ",
+   "ui.floor.note": "This box can only narrow the table to the {n} clusters already in this file (at least {floor} reads). To see clusters with fewer reads, rerun the report with --min-reads set lower.",
+   "ui.footer.animal": "The coloured evidence dots use display-only cutoffs, not the classifier's thresholds. 1U, strand, ping-pong and phasing scores: present at {present} or more, weak at {weak} or more. A at position 10: present at {p10} or more, weak at {w10} or more. Size consistency: present at {psize} or more, weak at {wsize} or more. Multimapping: moderate at {mmod} or more, high at {mhigh} or more. They only decide how a bar is worded in this report.",
+   "ui.footer.plant": "The coloured evidence dots use display-only cutoffs, not the classifier's thresholds. 1U, 5'A, strand and phasing scores: present at {present} or more, weak at {weak} or more. Size consistency: present at {psize} or more, weak at {wsize} or more. Multimapping: moderate at {mmod} or more, high at {mhigh} or more. They only decide how a bar is worded in this report.",
+   "ui.gm.band": "Locus",
+   "ui.gm.below": "below the coverage bin size: {n}\u00a0bp",
+   "ui.gm.empty": "Nothing annotated in this window",
+   "ui.gm.ends.unit": "Starts in each bin",
+   "ui.gm.kind.g": "Gene",
+   "ui.gm.legend.band": "Locus",
+   "ui.gm.legend.cont": "Continues past the view",
+   "ui.gm.legend.marks": "Marks",
+   "ui.gm.legend.overlap": "Overlaps the locus",
+   "ui.gm.legend.size": "Read size class",
+   "ui.gm.legend.te": "Transposon class",
+   "ui.gm.locus": "Zoom to locus",
+   "ui.gm.more": "{n} more not shown",
+   "ui.gm.nocontig": "Layer given but no contig matches the BAM",
+   "ui.gm.nolayer": "No {kind} layer given",
+   "ui.gm.orf.empty": "No ORFs of at least {n} aa outside annotated CDS",
+   "ui.gm.orf.legend": "Predicted ORF (experimental)",
+   "ui.gm.orf.len": "{n} aa",
+   "ui.gm.orf.note": "experimental",
+   "ui.gm.orf.tip": "Predicted, not annotated",
+   "ui.gm.pan.left": "Pan left",
+   "ui.gm.pan.right": "Pan right",
+   "ui.gm.prec": "miRNA precursor window (hairpin + flank)",
+   "ui.gm.range": "{chrom}:{start}-{end}, {n}\u00a0bp",
+   "ui.gm.te.other": "Other",
+   "ui.gm.th.end": "End",
+   "ui.gm.th.name": "Name",
+   "ui.gm.th.orf": "Predicted ORFs",
+   "ui.gm.th.start": "Start",
+   "ui.gm.th.track": "Track",
+   "ui.gm.tip.nostrand": "Strand unknown",
+   "ui.gm.tip.overlap": "Overlaps the locus",
+   "ui.gm.tip.pos": "Position",
+   "ui.gm.tip.strand": "Strand",
+   "ui.gm.tip.type": "Type",
+   "ui.gm.title": "Genomic context",
+   "ui.gm.track.cv": "Coverage",
+   "ui.gm.track.ends": "5' ends",
+   "ui.gm.track.g": "Genes",
+   "ui.gm.track.orf": "Predicted ORFs",
+   "ui.gm.track.p": "PHAS loci",
+   "ui.gm.track.r": "Structural RNA",
+   "ui.gm.track.t": "Transposons",
+   "ui.gm.zoom.in": "Zoom in",
+   "ui.gm.zoom.out": "Zoom out",
+   "ui.gm.zoom.reset": "Reset",
+   "ui.help.classes": "each bar is the share of clusters in one class. Ambiguous is not an error: the region did not meet the requirements of any one class.",
+   "ui.help.sizes.animal": "each cluster is counted once, at its most common read length, coloured by class. About 20 to 22 nt suggests siRNA or miRNA; about 24 to 31 nt suggests piRNA.",
+   "ui.help.sizes.plant": "each cluster is counted once, at its most common read length, coloured by class. About 21 to 22 nt suggests miRNA, phasiRNA or siRNA; 23 to 24 nt suggests heterochromatic siRNA (or, in monocots such as rice and maize, 24-nt phasiRNA).",
+   "ui.lib.frag": "Fragments below the pipeline floor",
+   "ui.lib.frag.sub": "{n} reads",
+   "ui.lib.reads": "Reads in all clusters",
+   "ui.lib.reads.sub": "before the depth filter",
+   "ui.lib.size": "Library size",
+   "ui.lib.size.sub": "reads, estimated from RPM",
+   "ui.lib.unique": "Reads mapping to one place",
+   "ui.lib.unique.sub": "weighted by cluster reads",
+   "ui.list.none.filter": "No clusters match these filters.",
+   "ui.list.none.rows": "No clusters passed the depth filter, so there is nothing to list.",
+   "ui.list.sub": "Resolved clusters first, by confidence; ambiguous ones after them. Click a row to see why.",
+   "ui.list.title": "Which clusters deserve attention?",
+   "ui.na": "n/a",
+   "ui.ov.kinds": "Which kinds of small RNA?",
+   "ui.ov.library": "The library",
+   "ui.ov.lq": "Library quality",
+   "ui.ov.lq.note": "Read lengths of the mapped reads in the BAM, each read counted once (weighted by 1/NH). Shares are of mapped reads.",
+   "ui.ov.main": "Main numbers",
+   "ui.ov.sub": "A plain-language summary before any technical detail.",
+   "ui.ov.title": "What is in this library?",
+   "ui.page.info": "Page {p} of {pages} ({n} clusters)",
+   "ui.page.next": "Next",
+   "ui.page.prev": "Previous",
+   "ui.review": "Flagged for review",
+   "ui.review.tip": "The classifier marked this locus for a manual look.",
+   "ui.row.nodetail": "no detail page (cap)",
+   "ui.row.unresolved": "Unresolved: {reason}",
+   "ui.row.unresolved.nodetail": "Unresolved: {reason} (no detail page, cap)",
+   "ui.shown": "{n} shown (of {m} embedded)",
+   "ui.sizes.empty": "No dominant read size is available.",
+   "ui.sort.aria": "Sort clusters by",
+   "ui.sort.conf": "Sort: confidence",
+   "ui.sort.evidence": "Sort: evidence",
+   "ui.sort.name": "Sort: name",
+   "ui.sort.reads": "Sort: reads",
+   "ui.stat.amb": "Ambiguous",
+   "ui.stat.amb.sub": "no class's requirements met",
+   "ui.stat.analysed": "Clusters analysed",
+   "ui.stat.analysed.sub": "regions with many reads",
+   "ui.stat.hidden": "Hidden by the depth filter",
+   "ui.stat.hidden.sub": "of {total} (below {floor} reads)",
+   "ui.stat.reads": "Reads in analysed clusters",
+   "ui.strand.antisense": "Antisense (\u2212)",
+   "ui.strand.sense": "Sense (+)",
+   "ui.tab.clusters": "Clusters",
+   "ui.tab.overview": "Overview",
+   "ui.th.base": "5' base",
+   "ui.th.bin": "Range",
+   "ui.th.class": "Class",
+   "ui.th.cluster": "Cluster",
+   "ui.th.conf": "Confidence",
+   "ui.th.evidence": "Evidence",
+   "ui.th.length": "Length (nt)",
+   "ui.th.reads": "Reads",
+   "ui.th.seq": "Sequence",
+   "ui.th.strand": "Strand",
+   "ui.th.total": "Total",
+   "ui.tip.conf": "Higher than {pct}% of {cls} clusters",
+   "ui.tip.ctx": "Top {pct}% of clusters by reads",
+   "ui.tip.dist": "{x}\u00a0nt apart",
+   "ui.tip.logo": "Position {x}",
+   "ui.tip.overlap": "{x}\u00a0nt overlap",
+   "ui.tip.pos": "{start}\u2013{end}",
+   "ui.tip.range": "{lo}\u2013{hi}",
+   "ui.tip.this": "This cluster",
+   "ui.title.default": "srnaprofiler report",
+   "ui.unclassified": "unclassified",
+   "ui.unit.k": "{v}K",
+   "ui.unit.m": "{v}M",
+   "ui.unit.nt": "{v}\u00a0nt",
+   "ui.unit.p": "p\u00a0=\u00a0{v}",
+   "ui.unit.pct": "{v}%",
+   "ui.unit.plus": "{v}% on +",
+   "ui.unit.z": "z\u00a0=\u00a0{v}",
+   "ui.where": "{chrom}:{start}-{end}",
+   "verdict.ambiguous": "This region was left unresolved: {reason}",
+   "verdict.generic": "This region was assigned to the class named above; no class-specific explanation is available.",
+   "verdict.hcsiRNA": "This region looks like heterochromatic siRNA-producing: reads of 23 to 24 nt, many starting with A, typical of the plant small RNAs that guide DNA silencing at repeats.",
+   "verdict.miRNA": "This region looks like a microRNA locus: a precise size and a one-sided pile of reads, as expected from a hairpin precursor.",
+   "verdict.other": "This region has small RNAs, but they do not match any class the tool knows.",
+   "verdict.phasiRNA": "This region looks like phasiRNA-producing: small RNAs released in regular steps along one transcript.",
+   "verdict.phasiRNA24": "This region looks like 24-nt phasiRNA-producing: 24-nt small RNAs released in regular steps along one transcript.",
+   "verdict.piRNA": "This region looks like a piRNA cluster: many reads of 24 to 31 nt, most starting with U or paired across the strands by ping-pong. Animals make piRNAs this way in the germline to silence transposons.",
+   "verdict.siRNA": "This region looks like siRNA-producing: reads of about 21 nt from both strands, as Dicer leaves when it cuts long double-stranded RNA.",
+   "warn.cap": "Only {n} clusters are shown in detail (each class keeps a share, then the highest confidence); the rest appear in the table only.",
+   "warn.few": "Fewer than {min} clusters passed the depth filter: only {n} (at least {floor} reads); {hidden} were hidden. To see more, rerun the report with a lower --min-reads value.",
+   "warn.unique": "Only {pct}% of reads map to a single place; many small RNAs here may come from repeats, so classes are less certain."
+  },
+  "warnings": [
+   "Fewer than 20 clusters passed the depth filter: only 3 (at least 0 reads); 0 were hidden. To see more, rerun the report with a lower --min-reads value."
+  ]
+ },
+ "floor_cap": {
+  "counts": {
+   "piRNA": 1
+  },
+  "details": {
+   "0": {
+    "ck": [
+     "piRNA",
+     [
+      1,
+      "26 nt"
+     ],
+     [
+      2,
+      "80% start with U / z = 3.0"
+     ],
+     [
+      1,
+      "100 bp"
+     ],
+     [
+      1,
+      "n/a"
+     ]
+    ],
+    "ctx": [
+     100,
+     null
+    ],
+    "rpm": 50,
+    "seq": "UGA",
+    "sig": {
+     "cv": {
+      "+": [
+       2.0,
+       [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+       ]
+      ],
+      "-": [
+       0,
+       []
+      ],
+      "b": 1,
+      "s": 100
+     },
+     "dom": 26,
+     "en": {
+      "+": [
+       1.0,
+       [
+        99,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        99
+       ]
+      ],
+      "-": [
+       0,
+       []
+      ],
+      "b": 1
+     },
+     "lg": {
+      "+": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "-": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     },
+     "n": 2,
+     "nb": 100,
+     "nd": 0,
+     "ph": {
+      "+": [
+       1.0,
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        99
+       ]
+      ],
+      "-": [
+       0,
+       []
+      ]
+     },
+     "pp": [
+      0,
+      []
+     ],
+     "sq": [
+      [
+       "AAAAAAAAAAAAAAAAAAAA",
+       20,
+       "+",
+       2,
+       "A"
+      ]
+     ],
+     "sz": {
+      "A": [
+       [
+        0,
+        0,
+        999
+       ],
+       []
+      ],
+      "C": [
+       [],
+       []
+      ],
+      "G": [
+       [],
+       []
+      ],
+      "U": [
+       [],
+       []
+      ],
+      "lo": 18,
+      "max": 2.0
+     }
+    },
+    "strip": [
+     [
+      "size",
+      "2",
+      26
+     ],
+     [
+      "1u",
+      "3",
+      0.8
+     ],
+     [
+      "10a",
+      "2",
+      0.5
+     ],
+     [
+      "strand",
+      "3",
+      0.5
+     ],
+     [
+      "pingpong",
+      "3",
+      3
+     ],
+     [
+      "phasing",
+      "3",
+      0.5
+     ],
+     [
+      "multimap",
+      "4",
+      0.1
+     ]
+    ],
+    "v": "verdict.piRNA"
+   }
+  },
+  "library": {
+   "cluster_reads": 555,
+   "fragment_reads": null,
+   "fragments": null,
+   "library_reads": 10000000,
+   "unique_share": 0.9
+  },
+  "meta": {
+   "capped": false,
+   "cl": {
+    "piRNA": [
+     [
+      "check.size.title",
+      "Dominant size of 24 to 31 nt"
+     ],
+     [
+      "check.1u_pingpong.title",
+      "Either 5' U above chance or the 10 nt overlap above the other overlaps (95% confidence)"
+     ],
+     [
+      "check.length.title",
+      "Reads span at least 1000 bp"
+     ],
+     [
+      "check.density.title",
+      "Reads denser than chance (p of 0.01 or less)"
+     ]
+    ],
+    "siRNA": [
+     [
+      "check.size.title",
+      "Dominant size of 20 to 22 nt"
+     ],
+     [
+      "check.strand.title",
+      "Minority strand above 10% of the reads (95% confidence)"
+     ]
+    ]
+   },
+   "conf_k": 2,
+   "conf_min": 0.5,
+   "defining": {
+    "piRNA": [
+     "1u",
+     "pingpong",
+     "size"
+    ],
+    "siRNA": [
+     "size",
+     "strand"
+    ]
+   },
+   "dot_legend": "Evidence dots, in order: Size, Starts with U, A at position 10, Ping-pong, Phasing.",
+   "dot_names": [
+    "Size",
+    "Starts with U",
+    "A at position 10",
+    "Ping-pong",
+    "Phasing"
+   ],
+   "floor": 100,
+   "github": "https://github.com/LymF/srnaprofiler",
+   "install": [
+    "conda env create -f environment.yml",
+    "conda activate srnaprofiler"
+   ],
+   "kingdom": "animal",
+   "kt": {
+    "pp_title": "Ping-pong overlap",
+    "sizes": "each cluster is counted once, at its most common read length, coloured by class. About 20 to 22 nt suggests siRNA or miRNA; about 24 to 31 nt suggests piRNA."
+   },
+   "n_detail": 1,
+   "n_hidden": 2,
+   "n_total": 3,
+   "reads_shown": 500,
+   "summary": "1 clusters passed the depth filter (at least 100 reads); the most common class is piRNA (1).",
+   "tagline": "Small RNA loci discovery and classification from sequencing data",
+   "title": "T"
+  },
+  "rows": [
+   {
+    "c": "piRNA",
+    "d": 1,
+    "e": 200,
+    "f": 0.9,
+    "h": "c1",
+    "n": "cl1",
+    "r": 500,
+    "s": 100,
+    "v": "23233",
+    "z": 26
+   }
+  ],
+  "strings": {
+   "amb.crit.density": "the reads are not denser than expected by chance",
+   "amb.crit.length": "the reads span less than the minimum cluster length",
+   "amb.criterion": "it looks most like {cls}, but it fails the {cls} cluster criterion: {list}.",
+   "amb.generic": "it did not meet the requirements of any class.",
+   "amb.nosize": "no dominant read size could be called, so no class could be tested.",
+   "amb.size": "the dominant read size ({z} nt) fits no class's size window; the closest class is {cls}.",
+   "check.10a.title": "A at position 10",
+   "check.1u.title": "Starts with U",
+   "check.1u_pingpong.title": "Starts with U or ping-pong",
+   "check.5a.title": "Starts with A",
+   "check.context": "not needed for this class",
+   "check.density.title": "Read density",
+   "check.length.title": "Cluster length",
+   "check.multimap.title": "Multimapping",
+   "check.phasing.title": "Regular phasing",
+   "check.pingpong.title": "Ping-pong pairing",
+   "check.size.title": "Size consistency",
+   "check.strand.title": "Strand balance",
+   "ck.mirna": "The class comes from the miRDeep2 hairpin search, so no read-signature checks apply.",
+   "ck.note": "Evidence checks have no cutoff of their own: the classifier weighs them in a score, and a row is met here when its effect is above chance. The size window and cluster criteria are hard limits.",
+   "ck.obs.1u": "{pct}% start with U",
+   "ck.obs.5a": "{pct}% start with A",
+   "ck.obs.density": "p = {p}",
+   "ck.obs.nosize": "no size call",
+   "ck.obs.phasing": "p = {p}, {n} cycles",
+   "ck.obs.pingpong": "z = {z}",
+   "ck.obs.size": "{z} nt",
+   "ck.obs.span": "{n} bp",
+   "ck.obs.strand": "{pct}% on the minority strand",
+   "ck.obs.strength": ", strength {e}",
+   "ck.st.0": "Not met",
+   "ck.st.1": "Met",
+   "ck.st.2": "Not available",
+   "ck.st.3": "Not tested",
+   "ck.th.check": "Check",
+   "ck.th.observed": "Observed",
+   "ck.th.rule": "Rule",
+   "ck.th.status": "Result",
+   "ck.thr.1u": "Share of 5' U above chance (95% confidence)",
+   "ck.thr.1u_pingpong": "Either 5' U above chance or the 10 nt overlap above the other overlaps (95% confidence)",
+   "ck.thr.5a": "Share of 5' A above chance (95% confidence)",
+   "ck.thr.density": "Reads denser than chance (p of {p} or less)",
+   "ck.thr.length": "Reads span at least {n} bp",
+   "ck.thr.phasing": "Cycles in register above chance (95% confidence)",
+   "ck.thr.phasing_p": "Phasing test p of {p} or less, and cycles in register above chance (95% confidence)",
+   "ck.thr.pingpong": "10 nt overlap above the other overlaps (95% confidence)",
+   "ck.thr.size": "Dominant size of {lo} to {hi} nt",
+   "ck.thr.size1": "Dominant size of {lo} nt",
+   "ck.thr.strand": "Minority strand above 10% of the reads (95% confidence)",
+   "ck.title": "Why {cls}",
+   "ck.title.amb": "Why this is unresolved: checks for the nearest class, {cls}",
+   "lq.band": "20 to 25 nt",
+   "lq.band.label": "20 to 25 nt: {pct}",
+   "lq.dominant.0": "Check: outside 18 to 35 nt, the sizes the classifier keeps",
+   "lq.dominant.1": "OK: within 18 to 35 nt, the sizes the classifier keeps",
+   "lq.dominant.label": "Dominant read length",
+   "lq.mapped": "Mapped reads counted",
+   "lq.mapped.sub": "weighted by 1/NH",
+   "lq.share.0": "Check: under 25% of the reads",
+   "lq.share.1": "OK: at least 25% of the reads",
+   "lq.share.label": "Reads of 20 to 25 nt",
+   "lq.short.0": "Check: more than 25% of the reads",
+   "lq.short.1": "OK: 25% of the reads or fewer",
+   "lq.short.label": "Reads shorter than 18 nt",
+   "lq.tr.adapter": "Reads with an adapter trimmed",
+   "lq.tr.adapter.sub": "{pct} of the reads before trimming",
+   "lq.tr.after": "Reads after trimming",
+   "lq.tr.after.sub": "{pct} kept",
+   "lq.tr.before": "Reads before trimming",
+   "lq.unmapped": "Unmapped records",
+   "lq.unmapped.sub": "in the BAM, not in the figure",
+   "mi.anti": "Not shown: {anti} reads on the opposite strand and {ovh} reads that run past the precursor ends.",
+   "mi.axis.cov": "Reads per base",
+   "mi.crit.len": "Precursor length",
+   "mi.crit.mm": "Mismatches in the duplex",
+   "mi.crit.note": "Three criteria of Axtell and Meyers 2018 that the table can answer, shown for every kingdom. They are not used to call the class.",
+   "mi.crit.prec": "Precision",
+   "mi.crit.title": "Plant criteria, shown for reference",
+   "mi.d2.base": "Base {pos}: {base}",
+   "mi.d2.mfe": "MFE {mfe} kcal/mol",
+   "mi.d2.note": "Secondary structure drawn from the RNAfold dot-bracket with the ViennaRNA layout. Every 10th base is numbered; letters are drawn only when there is room, and each base shows its position and letter on hover.",
+   "mi.d2.pair": "paired with {pos}",
+   "mi.kind.other": "other",
+   "mi.lg.mismatch": "Mismatch to the precursor (upper case)",
+   "mi.more": "{n} more sequences ({reads} reads) are not drawn; the table view lists the drawn ones.",
+   "mi.noreads": "No reads of the precursor strand fall fully inside the precursor in the BAM.",
+   "mi.noseq": "The miRNA table has no precursor sequence for this locus (miRScore did not score it), so the hairpin cannot be drawn. The numbers are below.",
+   "mi.nostrand": "The strand of this precursor is not known (the miRDeep2 table gave '.'), so its reads are not shown.",
+   "mi.nostruct.f": "Structure not available: RNAfold could not fold this sequence.",
+   "mi.nostruct.m": "Structure not available: RNAfold not installed.",
+   "mi.nowin": "The precursor could not be placed on the genome from its coordinates, so its reads are not shown.",
+   "mi.num.bulges": "Bulges",
+   "mi.num.locus_len": "Hairpin locus length",
+   "mi.num.mature_reads": "Mature reads",
+   "mi.num.mirbase_hit": "miRBase hit",
+   "mi.num.mirbase_same_seed": "miRBase hit with the same seed",
+   "mi.num.mirdeep_prob": "miRDeep2 probability",
+   "mi.num.mirdeep_score": "miRDeep2 score",
+   "mi.num.mismatches": "Mismatches in the duplex",
+   "mi.num.note": "From the miRNA table of the same run.",
+   "mi.num.precision": "Precision",
+   "mi.num.precursor_len": "Precursor length (with flanks)",
+   "mi.num.randfold": "Randfold p-value",
+   "mi.num.result": "miRScore result",
+   "mi.num.rfam_alert": "Rfam alert",
+   "mi.num.star_reads": "Star reads",
+   "mi.num.title": "miRNA numbers",
+   "mi.obs.nt": "{n} nt",
+   "mi.obs.pct": "{p}%",
+   "mi.reads.note": "Reads of the precursor strand that lie fully inside the precursor, collapsed by position and sequence and weighted by 1/NH. Lower case matches the precursor, upper case is a mismatch. A read is mature or star when at least half of it overlaps that segment. The sequence includes the flanks given to miRScore, and the depth counts every collapsed read.",
+   "mi.rule.len": "Hairpin locus of {n} nt or less",
+   "mi.rule.mm": "At most {n} mismatches",
+   "mi.rule.prec": "At least {p}% of the reads at the miRNA and its star",
+   "mi.seg.loop": "loop",
+   "mi.seg.mature": "mature",
+   "mi.seg.star": "star",
+   "mi.strand": "Shown 5' to 3' on the {st} strand of {chrom}.",
+   "mi.struct": "Fold by RNAfold, minimum free energy {mfe} kcal/mol.",
+   "mi.th.base": "Base",
+   "mi.th.depth": "Depth",
+   "mi.th.end": "End",
+   "mi.th.fold": "Fold",
+   "mi.th.pair": "Paired with",
+   "mi.th.pos": "Position",
+   "mi.th.reads": "Reads",
+   "mi.th.seg": "Segment",
+   "mi.th.seq": "Sequence",
+   "mi.th.start": "Start",
+   "mi.th.type": "Type",
+   "mi.tip": "The precursor with its mature, loop and star segments, the predicted fold and the reads inside it.",
+   "mi.title": "miRNA hairpin",
+   "status.absent": "absent",
+   "status.high": "high",
+   "status.low": "low",
+   "status.moderate": "moderate",
+   "status.present": "present",
+   "status.unavailable": "not available",
+   "status.weak": "weak",
+   "summary.empty": "No clusters passed the depth filter (at least {floor} reads).",
+   "summary.main": "{n} clusters passed the depth filter (at least {floor} reads); the most common class is {top} ({k}).",
+   "ui.about.gh.sub": "Source code & documentation",
+   "ui.about.gh.title": "GitHub",
+   "ui.about.github": "https://github.com/LymF/srnaprofiler",
+   "ui.about.install": "Install",
+   "ui.about.install.1": "conda env create -f environment.yml",
+   "ui.about.install.2": "conda activate srnaprofiler",
+   "ui.about.name": "sRNAProfiler",
+   "ui.about.tagline": "Small RNA loci discovery and classification from sequencing data",
+   "ui.about.title": "About",
+   "ui.about.version": "Version {v}",
+   "ui.all": "All",
+   "ui.an.all": "All",
+   "ui.an.filter": "Annotation",
+   "ui.an.legend": "Annotation is evidence: it can raise or lower the confidence and flag a locus for review, but it never changes the class. Annotation is incomplete, so no annotation means nothing.",
+   "ui.an.note": "Loci listed in this report, by whether the annotation supports the class call, conflicts with it, or says nothing.",
+   "ui.an.th.class": "Class",
+   "ui.an.th.conflicts": "Conflicts",
+   "ui.an.th.neutral": "Neutral",
+   "ui.an.th.supports": "Supports",
+   "ui.an.title": "Annotation evidence per class",
+   "ui.axis.clusters": "Clusters",
+   "ui.axis.conf": "Confidence within the class",
+   "ui.axis.depth": "Reads per base",
+   "ui.axis.distance": "5'-5' distance (nt)",
+   "ui.axis.ends": "5' ends",
+   "ui.axis.length": "Small RNA length (nt)",
+   "ui.axis.logo": "Position in the read (nt)",
+   "ui.axis.logreads": "Reads per cluster (log scale)",
+   "ui.axis.overlap": "5'-5' overlap (nt)",
+   "ui.axis.pairs": "Weighted pairs",
+   "ui.axis.position": "Position on {chrom}",
+   "ui.axis.reads": "Reads",
+   "ui.axis.share": "Share of reads",
+   "ui.brand": "srnaprofiler",
+   "ui.card.classes": "Classes found",
+   "ui.card.sizes": "Dominant read size (nt)",
+   "ui.conf.amb": "n/a (nearest class: {cls})",
+   "ui.conf.amb.none": "n/a",
+   "ui.ctx.conf": "Confidence rank",
+   "ui.ctx.conf.na": "No rank within the class",
+   "ui.ctx.pct": "percentile {pct}",
+   "ui.ctx.reads": "Reads rank",
+   "ui.ctx.sub": "{lb}: {v}",
+   "ui.ctx.top": "top {pct}%",
+   "ui.detail.back": "Back to the list",
+   "ui.detail.conf": "Evidence for this class against the others ({k} classes compared); {min} means no preference. Not a probability.",
+   "ui.detail.conf.amb": "Not shown: the stored value belongs to the nearest class, which was not assigned.",
+   "ui.detail.conf.mirna": "Set to 1 for miRNAs: the class comes from the miRDeep2 hairpin search.",
+   "ui.detail.conf.plant": "Evidence for this class against the others. Up to {k} classes compete; a class that fails its phasing test drops out, so the no-preference value is 1 divided by the classes left (as low as {min} when all {k} compete). Not a probability.",
+   "ui.detail.conflabel": "confidence {v}",
+   "ui.detail.size": " \u00b7 dominant size {z}\u00a0nt",
+   "ui.detail.sub": "{where} \u00b7 {reads} reads",
+   "ui.donut.empty": "No clusters to draw.",
+   "ui.dot.10a": "A at position 10",
+   "ui.dot.1u": "Starts with U",
+   "ui.dot.5a": "Starts with A",
+   "ui.dot.phasing": "Phasing",
+   "ui.dot.pingpong": "Ping-pong",
+   "ui.dot.size": "Size",
+   "ui.dot.strand": "Both strands",
+   "ui.dots.legend": "Evidence dots, in order: {list}.",
+   "ui.fig.bin": "Bins of {b}\u00a0nt",
+   "ui.fig.chart": "Figure",
+   "ui.fig.cov": "Coverage along the cluster",
+   "ui.fig.cov.help": "Mean reads per base in each bin, not weighted by multimapping.",
+   "ui.fig.ctx": "Library context",
+   "ui.fig.ctx.tip": "Among the clusters in this report.",
+   "ui.fig.ends": "5' ends along the cluster",
+   "ui.fig.ends.tip": "Read 5' ends in each bin, weighted by 1/NH.",
+   "ui.fig.err": "This region could not be read from the BAM (see the warning in the log), so there is nothing to draw.",
+   "ui.fig.exact": "Exact counts.",
+   "ui.fig.logo": "Base logo, {z}\u00a0nt reads",
+   "ui.fig.logo.tip": "Share of each base at each position, reads of the dominant size.",
+   "ui.fig.lq": "Read length, whole library",
+   "ui.fig.lq.tip": "Mapped reads of 16 to 40 nt, weighted by 1/NH, with one bin each for shorter and longer reads.",
+   "ui.fig.mirror": "Sense (+) up, antisense (\u2212) down",
+   "ui.fig.n": "n\u00a0=\u00a0{n} reads",
+   "ui.fig.na": "Figures are not available for this cluster.",
+   "ui.fig.nclusters": "n\u00a0=\u00a0{n} clusters",
+   "ui.fig.nodata": "Nothing to draw on this strand",
+   "ui.fig.nopairs": "No pairs between the strands",
+   "ui.fig.noreads": "No reads were found in this region of the BAM, so there is nothing to draw.",
+   "ui.fig.noseqs": "No sequences were recorded for this cluster.",
+   "ui.fig.nostrand": "No reads on this strand",
+   "ui.fig.nseq": "top {n}",
+   "ui.fig.others": "Other clusters",
+   "ui.fig.period": "Period {p}\u00a0nt",
+   "ui.fig.phasing": "Phasing",
+   "ui.fig.phasing.tip": "Pairs of 5' ends on the same strand, by distance.",
+   "ui.fig.pp": "Ping-pong overlap",
+   "ui.fig.pp.plant": "Overlap between strands",
+   "ui.fig.pp.tip": "Pairs of reads on opposite strands, by 5'-5' overlap.",
+   "ui.fig.pp10": "10\u00a0nt overlap",
+   "ui.fig.ppother": "Other overlaps",
+   "ui.fig.precision": "Values reproduce the drawn ones within 1% of the panel maximum.",
+   "ui.fig.seqs": "Most abundant sequences",
+   "ui.fig.seqs.tip": "Distinct sequences, reads weighted by 1/NH.",
+   "ui.fig.sizes": "Read size and 5' base",
+   "ui.fig.sizes.tip": "Reads 18 to 35 nt, weighted by 1/NH, stacked by first base.",
+   "ui.fig.svg": "Download SVG",
+   "ui.fig.table": "Table",
+   "ui.floor.aria": "Minimum reads",
+   "ui.floor.label": "Minimum reads ",
+   "ui.floor.note": "This box can only narrow the table to the {n} clusters already in this file (at least {floor} reads). To see clusters with fewer reads, rerun the report with --min-reads set lower.",
+   "ui.footer.animal": "The coloured evidence dots use display-only cutoffs, not the classifier's thresholds. 1U, strand, ping-pong and phasing scores: present at {present} or more, weak at {weak} or more. A at position 10: present at {p10} or more, weak at {w10} or more. Size consistency: present at {psize} or more, weak at {wsize} or more. Multimapping: moderate at {mmod} or more, high at {mhigh} or more. They only decide how a bar is worded in this report.",
+   "ui.footer.plant": "The coloured evidence dots use display-only cutoffs, not the classifier's thresholds. 1U, 5'A, strand and phasing scores: present at {present} or more, weak at {weak} or more. Size consistency: present at {psize} or more, weak at {wsize} or more. Multimapping: moderate at {mmod} or more, high at {mhigh} or more. They only decide how a bar is worded in this report.",
+   "ui.gm.band": "Locus",
+   "ui.gm.below": "below the coverage bin size: {n}\u00a0bp",
+   "ui.gm.empty": "Nothing annotated in this window",
+   "ui.gm.ends.unit": "Starts in each bin",
+   "ui.gm.kind.g": "Gene",
+   "ui.gm.legend.band": "Locus",
+   "ui.gm.legend.cont": "Continues past the view",
+   "ui.gm.legend.marks": "Marks",
+   "ui.gm.legend.overlap": "Overlaps the locus",
+   "ui.gm.legend.size": "Read size class",
+   "ui.gm.legend.te": "Transposon class",
+   "ui.gm.locus": "Zoom to locus",
+   "ui.gm.more": "{n} more not shown",
+   "ui.gm.nocontig": "Layer given but no contig matches the BAM",
+   "ui.gm.nolayer": "No {kind} layer given",
+   "ui.gm.orf.empty": "No ORFs of at least {n} aa outside annotated CDS",
+   "ui.gm.orf.legend": "Predicted ORF (experimental)",
+   "ui.gm.orf.len": "{n} aa",
+   "ui.gm.orf.note": "experimental",
+   "ui.gm.orf.tip": "Predicted, not annotated",
+   "ui.gm.pan.left": "Pan left",
+   "ui.gm.pan.right": "Pan right",
+   "ui.gm.prec": "miRNA precursor window (hairpin + flank)",
+   "ui.gm.range": "{chrom}:{start}-{end}, {n}\u00a0bp",
+   "ui.gm.te.other": "Other",
+   "ui.gm.th.end": "End",
+   "ui.gm.th.name": "Name",
+   "ui.gm.th.orf": "Predicted ORFs",
+   "ui.gm.th.start": "Start",
+   "ui.gm.th.track": "Track",
+   "ui.gm.tip.nostrand": "Strand unknown",
+   "ui.gm.tip.overlap": "Overlaps the locus",
+   "ui.gm.tip.pos": "Position",
+   "ui.gm.tip.strand": "Strand",
+   "ui.gm.tip.type": "Type",
+   "ui.gm.title": "Genomic context",
+   "ui.gm.track.cv": "Coverage",
+   "ui.gm.track.ends": "5' ends",
+   "ui.gm.track.g": "Genes",
+   "ui.gm.track.orf": "Predicted ORFs",
+   "ui.gm.track.p": "PHAS loci",
+   "ui.gm.track.r": "Structural RNA",
+   "ui.gm.track.t": "Transposons",
+   "ui.gm.zoom.in": "Zoom in",
+   "ui.gm.zoom.out": "Zoom out",
+   "ui.gm.zoom.reset": "Reset",
+   "ui.help.classes": "each bar is the share of clusters in one class. Ambiguous is not an error: the region did not meet the requirements of any one class.",
+   "ui.help.sizes.animal": "each cluster is counted once, at its most common read length, coloured by class. About 20 to 22 nt suggests siRNA or miRNA; about 24 to 31 nt suggests piRNA.",
+   "ui.help.sizes.plant": "each cluster is counted once, at its most common read length, coloured by class. About 21 to 22 nt suggests miRNA, phasiRNA or siRNA; 23 to 24 nt suggests heterochromatic siRNA (or, in monocots such as rice and maize, 24-nt phasiRNA).",
+   "ui.lib.frag": "Fragments below the pipeline floor",
+   "ui.lib.frag.sub": "{n} reads",
+   "ui.lib.reads": "Reads in all clusters",
+   "ui.lib.reads.sub": "before the depth filter",
+   "ui.lib.size": "Library size",
+   "ui.lib.size.sub": "reads, estimated from RPM",
+   "ui.lib.unique": "Reads mapping to one place",
+   "ui.lib.unique.sub": "weighted by cluster reads",
+   "ui.list.none.filter": "No clusters match these filters.",
+   "ui.list.none.rows": "No clusters passed the depth filter, so there is nothing to list.",
+   "ui.list.sub": "Resolved clusters first, by confidence; ambiguous ones after them. Click a row to see why.",
+   "ui.list.title": "Which clusters deserve attention?",
+   "ui.na": "n/a",
+   "ui.ov.kinds": "Which kinds of small RNA?",
+   "ui.ov.library": "The library",
+   "ui.ov.lq": "Library quality",
+   "ui.ov.lq.note": "Read lengths of the mapped reads in the BAM, each read counted once (weighted by 1/NH). Shares are of mapped reads.",
+   "ui.ov.main": "Main numbers",
+   "ui.ov.sub": "A plain-language summary before any technical detail.",
+   "ui.ov.title": "What is in this library?",
+   "ui.page.info": "Page {p} of {pages} ({n} clusters)",
+   "ui.page.next": "Next",
+   "ui.page.prev": "Previous",
+   "ui.review": "Flagged for review",
+   "ui.review.tip": "The classifier marked this locus for a manual look.",
+   "ui.row.nodetail": "no detail page (cap)",
+   "ui.row.unresolved": "Unresolved: {reason}",
+   "ui.row.unresolved.nodetail": "Unresolved: {reason} (no detail page, cap)",
+   "ui.shown": "{n} shown (of {m} embedded)",
+   "ui.sizes.empty": "No dominant read size is available.",
+   "ui.sort.aria": "Sort clusters by",
+   "ui.sort.conf": "Sort: confidence",
+   "ui.sort.evidence": "Sort: evidence",
+   "ui.sort.name": "Sort: name",
+   "ui.sort.reads": "Sort: reads",
+   "ui.stat.amb": "Ambiguous",
+   "ui.stat.amb.sub": "no class's requirements met",
+   "ui.stat.analysed": "Clusters analysed",
+   "ui.stat.analysed.sub": "regions with many reads",
+   "ui.stat.hidden": "Hidden by the depth filter",
+   "ui.stat.hidden.sub": "of {total} (below {floor} reads)",
+   "ui.stat.reads": "Reads in analysed clusters",
+   "ui.strand.antisense": "Antisense (\u2212)",
+   "ui.strand.sense": "Sense (+)",
+   "ui.tab.clusters": "Clusters",
+   "ui.tab.overview": "Overview",
+   "ui.th.base": "5' base",
+   "ui.th.bin": "Range",
+   "ui.th.class": "Class",
+   "ui.th.cluster": "Cluster",
+   "ui.th.conf": "Confidence",
+   "ui.th.evidence": "Evidence",
+   "ui.th.length": "Length (nt)",
+   "ui.th.reads": "Reads",
+   "ui.th.seq": "Sequence",
+   "ui.th.strand": "Strand",
+   "ui.th.total": "Total",
+   "ui.tip.conf": "Higher than {pct}% of {cls} clusters",
+   "ui.tip.ctx": "Top {pct}% of clusters by reads",
+   "ui.tip.dist": "{x}\u00a0nt apart",
+   "ui.tip.logo": "Position {x}",
+   "ui.tip.overlap": "{x}\u00a0nt overlap",
+   "ui.tip.pos": "{start}\u2013{end}",
+   "ui.tip.range": "{lo}\u2013{hi}",
+   "ui.tip.this": "This cluster",
+   "ui.title.default": "srnaprofiler report",
+   "ui.unclassified": "unclassified",
+   "ui.unit.k": "{v}K",
+   "ui.unit.m": "{v}M",
+   "ui.unit.nt": "{v}\u00a0nt",
+   "ui.unit.p": "p\u00a0=\u00a0{v}",
+   "ui.unit.pct": "{v}%",
+   "ui.unit.plus": "{v}% on +",
+   "ui.unit.z": "z\u00a0=\u00a0{v}",
+   "ui.where": "{chrom}:{start}-{end}",
+   "verdict.ambiguous": "This region was left unresolved: {reason}",
+   "verdict.generic": "This region was assigned to the class named above; no class-specific explanation is available.",
+   "verdict.hcsiRNA": "This region looks like heterochromatic siRNA-producing: reads of 23 to 24 nt, many starting with A, typical of the plant small RNAs that guide DNA silencing at repeats.",
+   "verdict.miRNA": "This region looks like a microRNA locus: a precise size and a one-sided pile of reads, as expected from a hairpin precursor.",
+   "verdict.other": "This region has small RNAs, but they do not match any class the tool knows.",
+   "verdict.phasiRNA": "This region looks like phasiRNA-producing: small RNAs released in regular steps along one transcript.",
+   "verdict.phasiRNA24": "This region looks like 24-nt phasiRNA-producing: 24-nt small RNAs released in regular steps along one transcript.",
+   "verdict.piRNA": "This region looks like a piRNA cluster: many reads of 24 to 31 nt, most starting with U or paired across the strands by ping-pong. Animals make piRNAs this way in the germline to silence transposons.",
+   "verdict.siRNA": "This region looks like siRNA-producing: reads of about 21 nt from both strands, as Dicer leaves when it cuts long double-stranded RNA.",
+   "warn.cap": "Only {n} clusters are shown in detail (each class keeps a share, then the highest confidence); the rest appear in the table only.",
+   "warn.few": "Fewer than {min} clusters passed the depth filter: only {n} (at least {floor} reads); {hidden} were hidden. To see more, rerun the report with a lower --min-reads value.",
+   "warn.unique": "Only {pct}% of reads map to a single place; many small RNAs here may come from repeats, so classes are less certain."
+  },
+  "warnings": [
+   "Fewer than 20 clusters passed the depth filter: only 1 (at least 100 reads); 2 were hidden. To see more, rerun the report with a lower --min-reads value."
+  ]
+ }
+}

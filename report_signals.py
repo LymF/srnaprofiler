@@ -253,7 +253,7 @@ def _empty(start, end):
 _CHUNK = 50  # clusters per worker task
 
 
-def _chunk_signals(bam_path, items, xm_as_nh):
+def _chunk_signals(bam_path, items, xm_as_nh, max_bins=400):
     """(signals by name, failed count, first error) for plain-tuple clusters.
 
     items: (name, chrom, start, end, dicer_call[, hairpin spec]). Opens its own
@@ -276,7 +276,7 @@ def _chunk_signals(bam_path, items, xm_as_nh):
             try:
                 hp = HairpinReads(rest[0]) if rest and rest[0] else None
                 n, keys, seqs = _accumulate(fh, chrom, start, end, xm_as_nh=xm_as_nh, hp=hp)
-                out[name] = _build(n, keys, seqs, start, end, dominant=dom)
+                out[name] = _build(n, keys, seqs, start, end, dominant=dom, max_bins=max_bins)
                 if hp is not None:
                     out[name]["hp"] = hp.build()
             except Exception as e:
@@ -286,7 +286,7 @@ def _chunk_signals(bam_path, items, xm_as_nh):
     return out, failed, first
 
 
-def signals_for(bam_path, clusters, xm_as_nh=None, threads=1, hairpins=None):
+def signals_for(bam_path, clusters, xm_as_nh=None, threads=1, hairpins=None, max_bins=400):
     """One figure-data entry per cluster name; a failing region is zero-filled.
 
     threads > 1 splits the clusters into chunks run in worker processes (each
@@ -303,9 +303,9 @@ def signals_for(bam_path, clusters, xm_as_nh=None, threads=1, hairpins=None):
         from concurrent.futures import ProcessPoolExecutor
         with ProcessPoolExecutor(max_workers=min(threads, len(chunks))) as ex:
             results = list(ex.map(_chunk_signals, [bam_path] * len(chunks), chunks,
-                                  [xm_as_nh] * len(chunks)))
+                                  [xm_as_nh] * len(chunks), [max_bins] * len(chunks)))
     else:
-        results = [_chunk_signals(bam_path, ch, xm_as_nh) for ch in chunks]
+        results = [_chunk_signals(bam_path, ch, xm_as_nh, max_bins) for ch in chunks]
     out, failed, first = {}, 0, None
     for o, f, e in results:  # chunk order keeps the first error deterministic
         out.update(o)

@@ -156,6 +156,13 @@ def _need_index(bam):
 
 
 def run_report(args):
+    if getattr(args, "catalog", None):
+        import report_catalog
+        return report_catalog.run(args)
+    if not getattr(args, "bam", None):
+        _fail("--bam is required with --clusters")
+    if getattr(args, "mirna_dir", None):
+        _fail("--mirna-dir applies only with --catalog (use --mirna with --clusters)")
     if args.max_detail < 0:
         _fail(f"--max-detail must be 0 or more (got {args.max_detail})")
     if not math.isfinite(args.min_reads) or args.min_reads < 0:

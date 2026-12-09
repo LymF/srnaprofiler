@@ -1,0 +1,19 @@
+/* report --catalog only (appended after report.css) */
+.rpt-cat-st { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--rpt-text-2); white-space: nowrap; }
+.rpt-cat-st::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--rpt-text-3); }
+.rpt-cat-st.st-confirmed::before { background: var(--rpt-success); }
+.rpt-cat-st.st-discordant::before { background: var(--rpt-danger); }
+.rpt-cat-st.st-detected::before { background: var(--rpt-warning); }
+.rpt-cat-st.st-unevaluable::before { background: transparent; border: 1px dashed var(--rpt-text-3); }
+.rpt-cat-st.st-absent { color: var(--rpt-text-3); }
+.rpt-cat-st.st-absent::before { background: transparent; border: 1px solid var(--rpt-border-dark); }
+.rpt-cat-grouprow { text-align: left; background: var(--rpt-surface-2); font-weight: 500; }
+.rpt-cat-gsw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 8px; vertical-align: -1px; }
+.rpt-cat-gcls { display: inline-flex; align-items: center; gap: 6px; margin-right: 12px; }
+.rpt-cat-zero { color: var(--rpt-text-3); }
+.rpt-cat-cell:hover { stroke: var(--rpt-text); stroke-width: 1.5; }
+.rpt-cat-lf .rpt-srna-legend li, .rpt-cat-lf .rpt-srna-legend .ent { white-space: normal; }
+.rpt-cat-rowbtn { cursor: pointer; }
+.rpt-cat-rowbtn:focus-visible { outline: 2px solid var(--rpt-accent, #2f86d6); outline-offset: -2px; }
+.rpt-srna-table tr.rpt-cat-on td { background: var(--rpt-surface-2); }
+.rpt-srna-table tr.rpt-cat-on td:first-child { box-shadow: inset 3px 0 0 var(--rpt-accent); }
